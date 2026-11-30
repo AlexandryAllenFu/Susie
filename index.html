@@ -588,6 +588,63 @@
       transform-origin: center;
       animation: berryBloom 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, berryPulse 2.8s ease-in-out infinite 0.55s;
     }
+  
+    @keyframes scwTicksSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .scw-ticks-group {
+      transform-origin: 80px 80px;
+      animation: scwTicksSpin 60s linear infinite;
+      animation-play-state: paused;
+    }
+    .scw-ticks-group.is-prep10 {
+      animation-duration: 10s;
+      animation-play-state: running;
+    }
+    .scw-ticks-group.is-running {
+      animation-duration: 60s;
+      animation-play-state: running;
+    }
+    .scw-mini-ticks {
+      transform-origin: 20px 20px;
+      animation: scwTicksSpin 60s linear infinite;
+      animation-play-state: paused;
+    }
+    .scw-mini-ticks.is-prep10 {
+      animation-duration: 10s;
+      animation-play-state: running;
+    }
+    .scw-mini-ticks.is-running {
+      animation-duration: 60s;
+      animation-play-state: running;
+    }
+    .eap-floating-clock {
+      position: fixed;
+      bottom: 82px;
+      left: 18px;
+      z-index: 45;
+      touch-action: none;
+      cursor: grab;
+      backdrop-filter: blur(22px) saturate(210%);
+      -webkit-backdrop-filter: blur(22px) saturate(210%);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 14px 36px -8px rgba(15, 23, 42, 0.22), inset 0 1px 1px rgba(255,255,255,0.95);
+    }
+    .eap-floating-clock:active, .eap-floating-clock.is-dragging { cursor: grabbing; }
+    .dark .eap-floating-clock {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.6);
+    }
+    @media (max-width: 640px) {
+      .eap-floating-clock {
+        bottom: 74px;
+        left: 10px;
+      }
+    }
+
   </style>
 </head>
 <body data-page="dashboard" class="xmas text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-300">
@@ -861,9 +918,9 @@
     "date": "2026-12-01 12:10",
     "iso": "2026-12-01T12:10:00+08:00",
     "durationMin": 120,
-    "venue": "MA309（EAP045-41 组）",
+    "venue": "MA309",
     "weight": "eBridge · 2h",
-    "rules": "12月1日 12:10 开考，提前 30 分钟入场，考试时段 2 小时，请带好学生证。"
+    "rules": "Dongyu.Li（学号 2687728）· 12月1日 12:10 开考，11:40 前携学生证到 MA309 候考。"
   },
   {
     "id": "up-mth026-pq5",
@@ -2454,7 +2511,7 @@
     ]
   }
 ];
-    const BUILT_IN_COURSEWARE = [{"id": "drive-tb-mth026", "course": "mth026", "kind": "textbook", "sourceFolder": "Drive 课本", "name": "Calculus Textbook.pdf（Varberg, Purcell & Rigdon, Pearson 2015 · 806页）", "sizeLabel": "24.7 MB · 官方原版教材", "url": "https://drive.google.com/file/d/1FEhuhv5-rI0WyiJveXZqNJQL3oBvUasO/view?usp=drivesdk", "topics": "Calculus Early Transcendentals Textbook Ch1–Ch12 p.1–806 预备知识 极限 导数 定积分 积分技巧 级数 多元微积分", "parts": {"p1": "全书架构：Ch1 Preliminaries (p.1–70) → Ch2 Limits (p.71–118) → Ch3 Derivative (p.119–188) → Ch4 Applications (p.189–274) → Ch5 Definite Integral (p.275–334) → Ch6–12 (p.335–806)。", "p2": "期末考纲对齐：与 LDD026 Syllabus 完全一致，重点覆盖 §1.5–1.9、§2.1/2.3–2.7、§3.1–3.10、§4.1–4.4/4.6–4.8/4.10、§5.1–5.5、§7.1–7.2。", "p3": "高效刷书闭环：先看本站黑板精讲与原书 Example 推导 → 遮住答案独立手推 → 对照 LDD026 Public Slides 核对课堂例题与定理证明。", "p4": "全书拓展覆盖：Ch6（面积/体积/弧长/做功/质心）、§7.3–7.6（三角代换/部分分式）、Ch8–12（反常积分/泰勒级数/极坐标/梯度）已全部配齐例题与随堂自测。"}}, {"id": "drive-tb-mth028", "course": "mth028", "kind": "textbook", "sourceFolder": "Drive 课本", "name": "线代中文版课本.pdf（David C. Lay《线性代数及其应用》中文版）", "sizeLabel": "74.2 MB · 官方中文教材", "url": "https://drive.google.com/file/d/1MGVTGGBiNIbkrSSU3mi0flTZpH5Vqx7Z/view?usp=drivesdk", "topics": "Linear Algebra David C. Lay 线性代数 课本 Ch1–Ch7 线性方程组 矩阵代数 行列式 向量空间 特征值 对角化 正交 谱定理", "parts": {"p1": "全书架构：Ch1 线性方程组与线性变换 → Ch2 矩阵代数与子空间 → Ch3 行列式 → Ch4 一般向量空间 → Ch5 特征值与对角化 → Ch6 正交与最小二乘 → Ch7 对称矩阵谱定理。", "p2": "期末考纲对齐：与 LDD028 史历老师课件（MB 436）逐节对应，核心为 §1.1–1.5/1.7–1.9、§2.1–2.3/2.8–2.9、§3.1–3.2、§5.1–5.3。", "p3": "高效刷书闭环：中文版课本吃透定理几何直觉 → 用 LDD028 英文 PPT 熟悉考试英文术语（pivot, span, RREF, IMT, eigenspace, diagonalizable）。", "p4": "全书拓展覆盖：§2.4 分块矩阵、§3.3 克拉默法则、Ch4 基变换、Ch6 Gram-Schmidt 与最小二乘法、Ch7 谱定理与二次型均已配齐例题与自测。"}}, {"id": "drive-eap-guide", "course": "eap045", "kind": "handout", "sourceFolder": "Drive 资料", "name": "EAP口语资料（210页含考试要求结构以及答题模版和范文）.pdf", "sizeLabel": "108.9 MB · SCW1 完整指南", "url": "https://drive.google.com/file/d/1IIaPV5LaXPuoQIGxFDAm2y6HAewlShEv/view?usp=drivesdk", "topics": "EAP045 SCW1 Speaking Coursework Part 1 Individual Talk Part 2 Interview 10 Topics", "parts": {"p1": "官方结构：Part 1 为 2 选 1 话题（1 分钟准备 + 2 分钟陈述）；Part 2 围绕第 3 个不同话题展开 4 连问（无准备，限时 4 分钟）。", "p2": "高分框架：Stance（立场）→ Reason 1 + Concrete Example → Reason 2 + Counter-argument & Rebuttal → Concise Wrap-up。", "p3": "词块迁移：优先使用精确的学术连接词与 C1 词块（如 institutional accountability, tangible trade-off, long-term resilience）。", "p4": "考前实战：12/01 12:10 MA309（EAP045-41 组）提前 30 分钟入场带学生证，直接在本站 EAP045 模块计时实转练 2 轮即可。"}}, {"id": "ldd026-syllabus", "course": "mth026", "kind": "handout", "sourceFolder": "LDD026", "name": "MTH026 Calculus I - Syllabus and Teaching Plan.pdf（2026–2027 S1 官方教学大纲）", "sizeLabel": "44 KB · LDD026 大纲", "url": "https://drive.google.com/file/d/1p5An3RlcLY--cHfKFBp-Turhdr8LKNvj/view?usp=drivesdk", "topics": "Syllabus Teaching Plan W1–W13 L1–L13 §1.5–1.9 §2.1 §2.3–2.7 §3.1–3.10 §4.1–4.4 §4.6–4.8 §4.10 §5.1–5.5 §7.1–7.2 Final Review", "parts": {"p1": "全学期路线图：W1 L1 (§1.5–1.9) → W2–W4 L2–L4 (Ch2 极限连续) → W5–W6 L5–L6 (Ch3 导数全套) → W7–W9 L7–L9 (Ch4 极值/MVT/洛必达) → W10–W12 L10–L12 (Ch5 定积分 + §7.1–7.2) → W13 Final Review。", "p2": "课本页码精准映射：每一讲均标明 Varberg/Purcell/Rigdon 原书页码（如 P29–66, P71–116, P119–179, P189–255, P275–320, P385–396）。", "p3": "阶段测验节点：W4 Quiz 1 → W6 Quiz 2 → W8 期中 + Quiz 3 → W10 Quiz 4 → W12 Quiz 5（12/04 20:30 截止）。", "p4": "复习排兵布阵：直接按 L1–L12 顺序配合本站精讲过一遍，重点攻克 W9–W12 积分与洛必达高频大题。"}}, {"id": "ldd026-l1", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-1.pdf（L1 · Ch1 §1.5–1.9 函数与初等函数 · P29–66）", "sizeLabel": "330 KB · LDD026 W1 (40p)", "url": "https://drive.google.com/file/d/1x3vBi-UmrPuTjD33_cJFlf8Eiugi41P_/view?usp=drivesdk", "topics": "§1.5 §1.6 §1.7 §1.8 §1.9 Functions Domain Range Composition Inverse Exponential Logarithmic Trigonometric Inverse Trig P29–66", "parts": {"p1": "本讲覆盖：§1.5 函数与图像、§1.6 函数运算/复合与反函数、§1.7 指数与对数、§1.8 三角函数、§1.9 反三角函数（课本 P29–66）。", "p2": "核心考点：自然定义域求解、复合函数定义域 $D(g\\circ f)$、1-1 判定与反函数求法、反三角函数主值区间。", "p3": "课件经典例题：$f(x)=\\sqrt{x}, g(x)=x^2$ 比较 $f\\circ g=|x|$ 与 $g\\circ f=x\\ (x\\ge 0)$；复杂嵌套函数由内向外分解。", "p4": "5 分钟避坑：确定两个函数相等必须同时验证“对应法则相同 + 定义域完全一致”；$\\sqrt{x^2}=|x|$ 切勿丢绝对值。"}}, {"id": "ldd026-l2", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-2.pdf（L2 · Ch2 §2.1, §2.3 极限引入与极限运算法则 · P71–89）", "sizeLabel": "314 KB · LDD026 W2 (33p)", "url": "https://drive.google.com/file/d/1Do1KD_LDQLnkAIZajJWR6GwJ5Skid6Kd/view?usp=drivesdk", "topics": "§2.1 §2.3 Introduction to Limits Limit Theorems Main Limit Theorem Squeeze Theorem P71–77 P84–89", "parts": {"p1": "本讲覆盖：§2.1 极限直觉（瞬时速度/圆面积/弧长逼近）与 §2.3 极限运算法则（课本 P71–77, P84–89）。", "p2": "核心定理：Theorem 2.3A 主极限法则（和差积商幂根）、替换定理与夹逼定理（Squeeze Theorem）。", "p3": "课件经典例题：$\\lim_{x\\to 1}\\frac{x^3-1}{x-1}=3$（因式分解消去零因子）；左右极限不相等则双侧极限 DNE。", "p4": "5 分钟避坑：$\\lim_{x\\to c}f(x)$ 与 $f(c)$ 本身有无定义无关；直接代入分母为 0 时必须先化简消因子。"}}, {"id": "ldd026-l3", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-3.pdf（L3 · Ch2 §2.4–2.5 无穷极限、数列极限与三角极限 · P89–97）", "sizeLabel": "312 KB · LDD026 W3 (34p)", "url": "https://drive.google.com/file/d/13N8V6OunFfvantW8VmF5J2jwseRwXs_U/view?usp=drivesdk", "topics": "§2.4 §2.5 Limits at Infinity Infinite Limits Sequences Rationalization Trigonometric Limits sin(x)/x P89–97", "parts": {"p1": "本讲覆盖：§2.4 无穷远处极限、无穷极限与数列极限；§2.5 三角函数重要极限（课本 P89–97）。", "p2": "核心技巧：有理分式上下同除分母最高次幂；$\\infty-\\infty$ 根式型分子有理化；重要极限 $\\lim_{x\\to 0}\\frac{\\sin x}{x}=1$ 与 $\\lim_{x\\to 0}\\frac{1-\\cos x}{x}=0$。", "p3": "课件经典例题：$\\lim_{x\\to\\infty}(\\sqrt{x^2+2x}-x)=1$；$\\lim_{x\\to\\infty}\\frac{a_nx^n+\\dots}{b_nx^n+\\dots}=\\frac{a_n}{b_n}$。", "p4": "5 分钟避坑：$x\\to -\\infty$ 时 $\\sqrt{x^2}=-x$（带负号！），这是 MTH026 单选最高频失分点。"}}, {"id": "ldd026-l4", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-4.pdf（L4 · Ch2 §2.6–2.7 指数对数极限、重要极限 e 与连续性 · P98–116）", "sizeLabel": "289 KB · LDD026 W4 (31p)", "url": "https://drive.google.com/file/d/1sip99UhjR2I3KSs9dQue3rnJx0Lx2JaU/view?usp=drivesdk", "topics": "§2.6 §2.7 Natural Exponential Natural Log Euler Number e Second Important Limit Continuity IVT P98–116", "parts": {"p1": "本讲覆盖：§2.6 自然指数/对数函数、连续复利与第二重要极限 $e$；§2.7 函数连续性与介值定理 IVT（课本 P98–116）。", "p2": "核心公式：$\\lim_{n\\to\\infty}(1+\\frac{1}{n})^n = \\lim_{h\\to 0}(1+h)^{1/h} = e$；连续三条件 $f(c)$ 存在、极限存在且两者相等。", "p3": "课件经典例题：$\\lim_{n\\to\\infty}(\\frac{n-2}{n})^{3n}=e^{-6}$；利用 IVT 证明方程在闭区间内至少有一实根。", "p4": "5 分钟避坑：套第二重要极限时必须配平指数使其与底数增量互为倒数；判定分段点连续必须分别算左右极限。"}}, {"id": "ldd026-l5", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-5.pdf（L5 · Ch3 §3.1–3.6 导数定义、求导法则、链式法则与高阶导 · P119–156）", "sizeLabel": "303 KB · LDD026 W5 (44p)", "url": "https://drive.google.com/file/d/1FzeP-Xn3hEUCMbJquEYB4VYTkQWP1cUP/view?usp=drivesdk", "topics": "§3.1 §3.2 §3.3 §3.4 §3.5 §3.6 Tangent Line Derivative Rules Product Quotient Trig Derivatives Chain Rule Higher-Order P119–156", "parts": {"p1": "本讲覆盖：§3.1–3.2 切线与导数定义、§3.3 四则求导、§3.4 三角函数求导、§3.5 链式法则、§3.6 高阶导数（课本 P119–156）。", "p2": "核心公式：乘积法则 $(fg)'=f'g+fg'$、商法则 $(f/g)'=\\frac{f'g-fg'}{g^2}$、链式法则 $(f(g(x)))'=f'(g(x))g'(x)$。", "p3": "课件经典例题：用导数定义求 $f(x)=x^3+7x$ 的导数；多重复合函数逐层剥洋葱求导。", "p4": "5 分钟避坑：可导必连续，但连续不一定可导（如 $|x|$ 在 0 处有尖点）；商法则分子减号顺序切勿写反。"}}, {"id": "ldd026-l6", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-6.pdf（L6 · Ch3 §3.7–3.10 隐函数求导、相关变化率、指对与反三角导数 · P156–179）", "sizeLabel": "253 KB · LDD026 W6 (30p)", "url": "https://drive.google.com/file/d/1EmHLdVRHXgJyGOTIInP1bxvj5v7Eq1Mm/view?usp=drivesdk", "topics": "§3.7 §3.8 §3.9 §3.10 Inverse Function Theorem Exponential Logarithmic Inverse Trig Implicit Differentiation Related Rates P156–179", "parts": {"p1": "本讲覆盖：§3.9 指数/对数导数与反函数求导定理、§3.10 反三角函数导数、§3.7 隐函数求导、§3.8 相关变化率（课本 P156–179）。", "p2": "核心公式：$(f^{-1})'(y)=\\frac{1}{f'(f^{-1}(y))}$；$(\\ln x)'=\\frac{1}{x}$；$(\\arcsin x)'=\\frac{1}{\\sqrt{1-x^2}}$；$(\\arctan x)'=\\frac{1}{1+x^2}$。", "p3": "课件经典例题：$f(x)=x^5+2x+1$ 求 $(f^{-1})'(4)=\\frac{1}{f'(1)}=\\frac{1}{7}$（重点提示 $\\ne 1/f'(4)$！）；$y^3+7y=x^3$ 隐函数求导。", "p4": "5 分钟避坑：隐函数对 $y$ 求导后必乘 $dy/dx$；相关变化率必须先对时间 $t$ 求导，最后一步才能代入瞬时数值！"}}, {"id": "ldd026-l7", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-7.pdf（L7 · Ch4 §4.1–4.2 最值存在定理、驻点、单调性与凹凸性 · P189–200）", "sizeLabel": "303 KB · LDD026 W7 (31p)", "url": "https://drive.google.com/file/d/1MTkwGG1MW3GHrt0ktqdQ8-hjQDswrabj/view?usp=drivesdk", "topics": "§4.1 §4.2 Maxima Minima Critical Points Stationary Singular Monotonicity Concavity Inflection Point P189–200", "parts": {"p1": "本讲覆盖：§4.1 闭区间最值存在定理与临界点定理、§4.2 一阶导单调性与二阶导凹凸性/拐点（课本 P189–200）。", "p2": "三类临界点：端点（end points）+ 驻点（$f'(c)=0$）+ 奇点（$f'(c)$ 不存在），缺一不可。", "p3": "课件经典例题：求 $f(x)=-2x^3+3x^2$ 在 $[-1/2, 2]$ 上的全部临界点与全局最值。", "p4": "5 分钟避坑：拐点必须满足 $f''$ 左右变号，仅有 $f''(c)=0$ 不足以判定拐点（如 $x^4$ 在 $0$ 处）。"}}, {"id": "ldd026-l8", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-8.pdf（L8 · Ch4 §4.3–4.4 局部极值一二阶判别与优化应用题 · P200–216）", "sizeLabel": "299 KB · LDD026 W8 (39p)", "url": "https://drive.google.com/file/d/1ZYE7tQqv3Wo38JchianQj2vK0cjAWHlp/view?usp=drivesdk", "topics": "§4.3 §4.4 Local Extrema First Derivative Test Second Derivative Test Optimization Practical Problems P200–216", "parts": {"p1": "本讲覆盖：§4.3 局部极值（一阶导变号判别法 + 二阶导判别法）、§4.4 实际最优化应用题（课本 P200–216）。", "p2": "判别法则：$f'(c)=0$ 且 $f''(c)<0\\Rightarrow$ 极大值，$f''(c)>0\\Rightarrow$ 极小值；若 $f''(c)=0$ 则退回一阶导符号表。", "p3": "课件经典例题：$f(x)=(\\sin x)^{2/3}$ 在奇点 $x=0$ 取极小值、在驻点 $x=\\pi/2$ 取极大值。", "p4": "5 分钟避坑：优化应用题一定要先写出可行定义域并检查边界值，避免求出的驻点不在实际区间内。"}}, {"id": "ldd026-l9", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-9.pdf（L9 · Ch4 §4.6–4.8 罗尔/拉格朗日中值定理与洛必达法则 · P225–241）", "sizeLabel": "312 KB · LDD026 W9 (31p)", "url": "https://drive.google.com/file/d/19sFvVZVNXIMyx7gnXILFMP6-gyd0Su-g/view?usp=drivesdk", "topics": "§4.6 §4.7 §4.8 Rolle Theorem Mean Value Theorem MVT Indeterminate Forms L'Hopital Rule P225–241", "parts": {"p1": "本讲覆盖：§4.6 罗尔定理与拉格朗日中值定理（MVT）、§4.7 $0/0$ 型洛必达法则、§4.8 其他不定式 $\\infty/\\infty, 0\\cdot\\infty, \\infty-\\infty, 1^\\infty$（课本 P225–241）。", "p2": "核心证明思路：构造 $s(x)=f(x)-g(x)$（曲线减割线）使端点值为 0，直接由罗尔定理推出 MVT！", "p3": "课件经典例题：$s(t)=t^2-t-2$ 在 $[3,6]$ 上求瞬时速度等于平均速度的时刻 $t=9/2$；各类不定式化 $0/0$ 洛必达。", "p4": "5 分钟避坑：每次使用洛必达法则前必须先确认分子分母同时趋于 0 或同时趋于 $\\infty$，严禁对非不定式求导！"}}, {"id": "ldd026-l10", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-10.pdf（L10 · §4.10 原函数不定积分 & Ch5 §5.1–5.2 定积分定义 · P248–292）", "sizeLabel": "345 KB · LDD026 W10 (51p)", "url": "https://drive.google.com/file/d/1dyWlwYC9Ik6O-JLGVTUNQECgy-ma9Z8h/view?usp=drivesdk", "topics": "§4.10 §5.1 §5.2 Antiderivatives Indefinite Integral Power Rule Linearity Area Riemann Sum Definite Integral P248–255 P275–292", "parts": {"p1": "本讲覆盖：§4.10 原函数与不定积分（9 条基本公式 + 线性性）、§5.1 面积引入与求和记号、§5.2 黎曼和与定积分定义（课本 P248–255, P275–292）。", "p2": "核心公式：$\\int x^r dx=\\frac{x^{r+1}}{r+1}+C\\ (r\\ne -1)$、$\\int \\frac{1}{x}dx=\\ln|x|+C$、$\\int \\frac{dx}{\\sqrt{1-x^2}}=\\arcsin x+C$、$\\int\\frac{dx}{1+x^2}=\\arctan x+C$。", "p3": "课件经典例题：用线性性拆分 $\\int(3x^2+4x-2)dx$ 与 $\\int(t^{-2}+\\sqrt{t})dt$；用黎曼和极限计算简单定积分。", "p4": "5 分钟避坑：不定积分切勿漏写常数 $+C$；$\\int \\frac{1}{x}dx$ 切勿漏写绝对值 $|x|$。"}}, {"id": "ldd026-l11", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-11.pdf（L11 · Ch5 §5.3–5.4 微积分第一/第二基本定理与换元积分 · P292–312）", "sizeLabel": "282 KB · LDD026 W11 (39p)", "url": "https://drive.google.com/file/d/1VcP4F5LuaOLAGfkKZx0jibmaZFIAyxp1/view?usp=drivesdk", "topics": "§5.3 §5.4 First Fundamental Theorem of Calculus FFTC Second Fundamental Theorem SFTC Newton-Leibniz Substitution P292–312", "parts": {"p1": "本讲覆盖：§5.3 微积分第一基本定理（变上限积分求导 FFTC）、§5.4 第二基本定理（牛顿-莱布尼茨公式）与定积分换元法（课本 P292–312）。", "p2": "期末必考核心：$\\frac{d}{dx}\\int_a^{u(x)}f(t)dt = f(u(x))\\cdot u'(x)$；若 $x$ 在下限必须先交换上下限加负号！", "p3": "课件经典例题：$\\frac{d}{dx}\\int_0^x e^{t^2}dt=e^{x^2}$；$\\frac{d}{dx}\\int_x^4 \\tan^2 u\\cos u\\,du=-\\tan^2 x\\cos x$。", "p4": "5 分钟避坑：定积分换元 $u=g(x)$ 时必须同步更换积分上下限 $g(a)\\to g(b)$，算完无需再代回 $x$。"}}, {"id": "ldd026-l12", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-12.pdf（L12 · §5.5 积分中值与对称性 & §7.1–7.2 基本积分与分部积分 · P313–396）", "sizeLabel": "325 KB · LDD026 W12 (44p)", "url": "https://drive.google.com/file/d/1QPeF7U7uVG3vjsfpV2_lZMgZAGheG97B/view?usp=drivesdk", "topics": "§5.5 §7.1 §7.2 Mean Value Theorem for Integrals Average Value Symmetry Basic Integration Rules Integration by Parts P313–320 P385–396", "parts": {"p1": "本讲覆盖：§5.5 函数平均值、积分中值定理与奇偶对称性、§7.1 基本积分技巧、§7.2 分部积分（课本 P313–320, P385–396）。", "p2": "核心公式：平均值 $\\bar{f}=\\frac{1}{b-a}\\int_a^b f(x)dx$；对称区间 $[-a,a]$ 上奇函数积分为 0、偶函数为 $2\\int_0^a$；分部积分 $\\int u\\,dv=uv-\\int v\\,du$（LIATE 选 $u$ 顺序）。", "p3": "课件经典例题：求 $f(x)=x\\sin(x^2)$ 在 $[0,\\sqrt{\\pi}]$ 上的平均值 $=\\frac{1}{\\sqrt{\\pi}}$；$f(x)=x^2$ 在 $[-3,3]$ 上求满足积分中值定理的 $c=\\pm\\sqrt{3}$。", "p4": "5 分钟避坑：分部积分遇到 $e^x\\sin x$ 类循环型，连续分部两次后移项合并求解即可，切勿陷入死循环。"}}, {"id": "ldd028-1-1", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 1--1.1.pdf（史历老师 · §1.1 线性方程组与增广矩阵初等行变换）", "sizeLabel": "745 KB · LDD028", "url": "https://drive.google.com/file/d/1Am2nn1U-uIp8c1J0I2_yBKbekOUbzRwz/view?usp=drivesdk", "topics": "§1.1 Systems of Linear Equations Augmented Matrix Coefficient Matrix Consistent Inconsistent Elementary Row Operations 史历 MB436", "parts": {"p1": "课堂定位：史历老师（MB 436 · Office Hours Tues/Wed 4–6pm）开篇讲解线性方程组、解集三态（无解/唯一解/无穷多解）与增广矩阵。", "p2": "核心概念：相容（consistent）vs 不相容（inconsistent）；增广矩阵 $[A\\mid\\mathbf{b}]$ 与系数矩阵 $A$ 的尺寸 $m\\times n$（先行后列）。", "p3": "课件经典例题：三元方程组通过倍加、数乘、换行三类初等行变换化为上三角回代求解。", "p4": "5 分钟避坑：行变换等价于同解变形，只要某行出现 $[0\\ 0\\ \\cdots\\ 0\\mid c]\\ (c\\ne 0)$ 立即判定无解！"}}, {"id": "ldd028-1-2", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 1--1.2.pdf（史历老师 · §1.2 行化简、阶梯形与主元位置）", "sizeLabel": "1.66 MB · LDD028", "url": "https://drive.google.com/file/d/1d9WskkTrqtVPZ2Mg0tI33591ebOlRtPN/view?usp=drivesdk", "topics": "§1.2 Row Reduction Echelon Form REF RREF Pivot Position Pivot Column Basic Free Variables Theorem 1", "parts": {"p1": "课堂定位：区分行阶梯形（REF）与简化行阶梯形（RREF），掌握主元（pivot）与主元列判定存在性/唯一性。", "p2": "核心定理：Theorem 1 任何矩阵的 RREF 唯一；有自由变量且相容 $\\iff$ 无穷多解；最右列为主元列 $\\iff$ 无解。", "p3": "课件经典例题：Example 2–3 从上往下化 REF、再从下往上回消化 RREF 的完整手算步骤。", "p4": "5 分钟避坑：写 RREF 必须同时满足“主元全为 1”且“主元所在列其余元素全为 0”。"}}, {"id": "ldd028-1-3", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 1--1.3.pdf（史历老师 · §1.3 向量方程、线性组合与张成空间 Span）", "sizeLabel": "1.09 MB · LDD028", "url": "https://drive.google.com/file/d/1ahEFR3T1Al_ct5qSIZDjcz6Xe3Xiqb2B/view?usp=drivesdk", "topics": "§1.3 Vector Equations Linear Combinations Span Rn", "parts": {"p1": "课堂定位：把线性方程组等价改写为向量方程 $x_1\\mathbf{a}_1+\\dots+x_n\\mathbf{a}_n=\\mathbf{b}$，引出核心概念 $\\operatorname{Span}\\{\\mathbf{v}_1,\\dots,\\mathbf{v}_p\\}$。", "p2": "核心判定：$\\mathbf{b}\\in\\operatorname{Span}\\{\\mathbf{a}_1,\\dots,\\mathbf{a}_n\\}\\iff$ 增广阵 $[\\mathbf{a}_1\\ \\dots\\ \\mathbf{a}_n\\mid\\mathbf{b}]$ 相容有解。", "p3": "课件经典例题：给定 $\\mathbf{a}_1,\\mathbf{a}_2,\\mathbf{b}$ 判断 $\\mathbf{b}$ 能否写成线性组合；方程组与向量方程双向互译。", "p4": "5 分钟避坑：$\\operatorname{Span}\\{\\mathbf{v}_1,\\mathbf{v}_2\\}$ 在 $\\mathbb{R}^3$ 中若两向量不共线则为过原点的平面（含无穷多向量，别与集合元素个数混淆）。"}}, {"id": "ldd028-1-4", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 1--1.4.pdf（史历老师 · §1.4 矩阵方程 Ax=b 与 Theorem 4 四等价命题）", "sizeLabel": "1.19 MB · LDD028", "url": "https://drive.google.com/file/d/1_jYfYg-qxc8gl0CYwyQE4N86rSw2sasO/view?usp=drivesdk", "topics": "§1.4 Matrix Equation Ax=b Theorem 3 Theorem 4 Theorem 5 Span Rm Pivot in Every Row", "parts": {"p1": "课堂定位：建立“线性方程组 ⇔ 向量方程 ⇔ 矩阵方程 $A\\mathbf{x}=\\mathbf{b}$”三位一体等价转换，以及列张成 $\\mathbb{R}^m$ 的充要条件。", "p2": "核心定理：Theorem 4（$m\\times n$ 矩阵 $A$）：对任意 $\\mathbf{b}\\in\\mathbb{R}^m$ 均有解 $\\iff$ 列张成 $\\mathbb{R}^m \\iff A$ 的**每一行**都有主元位置（必有 $m\\le n$）。", "p3": "课件经典例题：Example 3 按列线性组合与按行点积两种方式算 $A\\mathbf{x}$；Example 8 判断 $A$ 的列是否张成 $\\mathbb{R}^3$。", "p4": "5 分钟避坑：Theorem 4 说的是系数矩阵 $A$ 每行有主元（不是增广阵 $[A\\mid\\mathbf{b}]$！）。"}}, {"id": "ldd028-1-5", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 1--1.5.pdf（史历老师 · §1.5 齐次与非齐次方程组解集与参数向量形式）", "sizeLabel": "1.56 MB · LDD028", "url": "https://drive.google.com/file/d/1NJAqG1JaKsfa4MvkKSVA3NC_X0wIKSGX/view?usp=drivesdk", "topics": "§1.5 Solution Sets Homogeneous Nonhomogeneous Parametric Vector Form Trivial Nontrivial Theorem 6", "parts": {"p1": "课堂定位：掌握齐次方程 $A\\mathbf{x}=\\mathbf{0}$ 的通解（参数向量形式）与非齐次方程 $A\\mathbf{x}=\\mathbf{b}$ 解集平移结构。", "p2": "核心定理：Theorem 6 若 $A\\mathbf{p}=\\mathbf{b}$，则 $A\\mathbf{x}=\\mathbf{b}$ 的全部解为 $\\mathbf{x}=\\mathbf{p}+\\mathbf{v}_h$（特解 + 对应齐次通解）。", "p3": "课件经典例题：Example 1–6 对比 $A\\mathbf{x}=\\mathbf{0}$ 与 $A\\mathbf{x}=\\mathbf{b}$ 的参数向量形式，几何上为过原点的线/面沿 $\\mathbf{p}$ 平移。", "p4": "5 分钟避坑：齐次方程永远至少有零解（平凡解）；有非平凡解 $\\iff$ 至少存在一个自由变量。"}}, {"id": "ldd028-1-7", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 1--1.7.pdf（史历老师 · §1.7 线性相关与线性无关）", "sizeLabel": "726 KB · LDD028", "url": "https://drive.google.com/file/d/17tONkvZkssl9UoZz-xTKzrNctu8TJrgo/view?usp=drivesdk", "topics": "§1.7 Linear Independence Linear Dependence Theorem 7 Theorem 8 Theorem 9 Pivot in Every Column", "parts": {"p1": "课堂定位：理解向量组线性无关的定义与快速判别法（含 1 个向量、2 个向量、$p>n$ 必相关、含零向量必相关）。", "p2": "核心定理：$A$ 的列线性无关 $\\iff A\\mathbf{x}=\\mathbf{0}$ 只有零解 $\\iff A$ 的**每一列**都有主元；Theorem 8 若向量个数 $p > $ 维数 $n$ 必线性相关！", "p3": "课件经典例题：Example 1 找线性相关关系式 $4\\mathbf{v}_1-2\\mathbf{v}_2+2\\mathbf{v}_3=\\mathbf{0}$；Example 3 求参数 $h$ 使向量组线性相关。", "p4": "5 分钟避坑：Theorem 7 说“至少有一个向量是其余向量的线性组合”，绝不是“每一个向量都是前面向量的线性组合”！"}}, {"id": "ldd028-1-89", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 1.8、1.9.pdf（史历老师 · §1.8–1.9 线性变换与标准矩阵、单射与满射）", "sizeLabel": "514 KB · LDD028", "url": "https://drive.google.com/file/d/16hcxVxId8AbhDYWlGd8NROnDLsBuQDo7/view?usp=drivesdk", "topics": "§1.8 §1.9 Linear Transformations Matrix Transformation Standard Matrix Onto One-to-One Domain Codomain Range", "parts": {"p1": "课堂定位：理解映射 $T:\\mathbb{R}^n\\to\\mathbb{R}^m$ 的定义域/上域/值域、线性变换两条件，以及标准矩阵 $A=[T(\\mathbf{e}_1)\\ \\cdots\\ T(\\mathbf{e}_n)]$。", "p2": "核心判别（必考！）：$T$ 是满射（onto $\\mathbb{R}^m$）$\\iff A$ 每行有主元（列张成 $\\mathbb{R}^m$）；$T$ 是单射（one-to-one）$\\iff A$ 每列有主元（列线性无关）。", "p3": "课件经典例题：Example 3 算像 $T(\\mathbf{u})$、找原像与判断 $\\mathbf{c}$ 是否在值域中；Example 4 投影矩阵变换。", "p4": "5 分钟避坑：线性变换必满足 $T(\\mathbf{0})=\\mathbf{0}$，凡是带平移或非线性项（如 $\\sin(x_1+x_2)$）直接秒判非线性！"}}, {"id": "ldd028-2-1", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 2--2.1.pdf（史历老师 · §2.1 矩阵运算、矩阵乘法与转置性质）", "sizeLabel": "762 KB · LDD028", "url": "https://drive.google.com/file/d/12e2Q-FuckrVpqJQi9CH_AaAB_z8fpC4l/view?usp=drivesdk", "topics": "§2.1 Matrix Operations Matrix Multiplication Transpose Theorem 1 Theorem 2 Theorem 3 Warnings AB!=BA", "parts": {"p1": "课堂定位：矩阵线性运算、复合映射视角的矩阵乘法 $AB=[A\\mathbf{b}_1\\ \\cdots\\ A\\mathbf{b}_p]$、矩阵幂与转置 $A^T$。", "p2": "三大经典警告（判断题必考）：① 一般 $AB\\ne BA$；② 消去律不成立（$AB=AC\\not\\Rightarrow B=C$）；③ $AB=0\\not\\Rightarrow A=0$ 或 $B=0$！", "p3": "课件经典例题：Theorem 3 转置穿脱法则 $(AB)^T=B^TA^T$（顺序颠倒！）；构造非零阵反例证 $AB=0$。", "p4": "5 分钟避坑：判断题遇到 $(A+B)^2=A^2+2AB+B^2$ 直接判 False，因为展开是 $A^2+AB+BA+B^2$。"}}, {"id": "ldd028-2-2", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 2--2.2.pdf（史历老师 · §2.2 逆矩阵、初等矩阵与 [A|I] 求逆算法）", "sizeLabel": "615 KB · LDD028", "url": "https://drive.google.com/file/d/18oyZVxklJuxXnSSv4bE5K47lZcCzFb07/view?usp=drivesdk", "topics": "§2.2 Inverse of a Matrix Elementary Matrices Algorithm [A|I] Theorem 4 ad-bc", "parts": {"p1": "课堂定位：二阶逆公式、逆矩阵穿脱法则 $(AB)^{-1}=B^{-1}A^{-1}$、三类初等矩阵及其逆，以及 $[A\\mid I]\\sim[I\\mid A^{-1}]$ 算法。", "p2": "核心结论：每个初等矩阵均可逆且其逆为同类初等矩阵；对 $A$ 做行变换等价于左乘初等矩阵 $E$。", "p3": "课件经典例题：Example 1 用 $[A\\mid I]\\to[I\\mid A^{-1}]$ 完整手算 $3\\times 3$ 逆矩阵。", "p4": "5 分钟避坑：$(AB)^{-1}=B^{-1}A^{-1}$ 顺序必须反转；若行化简 $[A\\mid I]$ 左侧出现全零行，则 $A$ 不可逆。"}}, {"id": "ldd028-2-3", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 2--2.3.pdf（史历老师 · §2.3 可逆矩阵定理 IMT 十二等价命题）", "sizeLabel": "1.41 MB · LDD028", "url": "https://drive.google.com/file/d/1gK2RSazkKGaXejUYLb9Kd93OteL3vOWb/view?usp=drivesdk", "topics": "§2.3 Characterizations of Inverse Matrices Invertible Matrix Theorem IMT Theorem 8 True or False", "parts": {"p1": "课堂定位：全书最核心枢纽定理——Theorem 8 可逆矩阵定理（IMT），把 Ch1–Ch2 全部概念串成 12 条等价命题。", "p2": "核心推论：对方阵 $A,B$，只要单边满足 $AB=I$ 即可直接推出 $A,B$ 都可逆且互为逆矩阵（$BA=I$）。", "p3": "课件高频判断题：史历老师 PPT 专页 6 道 T/F（如“$A\\mathbf{x}=\\mathbf{0}$ 无穷解能否推 $A\\mathbf{x}=\\mathbf{b}$ 无穷解？”→ False，可能无解！）。", "p4": "5 分钟避坑：IMT 仅适用于 $n\\times n$ **方阵**！题目若未给方阵前提，绝不能乱套 IMT。"}}, {"id": "ldd028-2-8", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 2--2.8.pdf（史历老师 · §2.8 子空间、列空间 Col A、零空间 Nul A 与基）", "sizeLabel": "1.96 MB · LDD028", "url": "https://drive.google.com/file/d/1NzsCtEndINGpU-uABYDf64d7vRug-16c/view?usp=drivesdk", "topics": "§2.8 Subspaces of Rn Column Space Col A Null Space Nul A Basis Pivot Columns", "parts": {"p1": "课堂定位：子空间三条件（含零、加法封闭、数乘封闭）、$\\operatorname{Col}A$ 与 $\\operatorname{Nul}A$ 的定义及求基方法。", "p2": "求基铁律：$\\operatorname{Col}A$ 的基必须取**原矩阵 $A$** 的主元列（严禁取行化简后的列！）；$\\operatorname{Nul}A$ 的基即 $A\\mathbf{x}=\\mathbf{0}$ 参数向量形式中的方向向量。", "p3": "课件经典例题：第一象限不是子空间（数乘负标量不封闭）；Example 7 判断 $\\mathbf{u},\\mathbf{v}$ 是否在 $\\operatorname{Col}A$ 中（先看维数再解 $A\\mathbf{x}=\\mathbf{v}$）。", "p4": "5 分钟避坑：$\\operatorname{Col}A\\subseteq\\mathbb{R}^m$ 而 $\\operatorname{Nul}A\\subseteq\\mathbb{R}^n$，做题第一步先核对向量维数！"}}, {"id": "ldd028-2-9", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 2--2.9.pdf（史历老师 · §2.9 坐标向量、子空间维数与秩定理 Rank Theorem）", "sizeLabel": "1.29 MB · LDD028", "url": "https://drive.google.com/file/d/1E57bP_JJo9Cc9GzaK25hvaVPjUJCA9cR/view?usp=drivesdk", "topics": "§2.9 Dimension and Rank Coordinate Vector [x]B Unique Representation Theorem Rank Theorem dim Col A dim Nul A", "parts": {"p1": "课堂定位：基坐标向量 $[\\mathbf{x}]_\\mathcal{B}$、子空间维数 $\\dim H$、矩阵秩 $\\operatorname{rank}A$ 与秩-零化度定理。", "p2": "必考黄金公式：$\\operatorname{rank}A = \\dim\\operatorname{Col}A = $ 主元列数；$\\dim\\operatorname{Nul}A = $ 自由变量数；$\\operatorname{rank}A + \\dim\\operatorname{Nul}A = n$（总列数）！", "p3": "课件经典例题：Example 1–2 求坐标向量 $[\\mathbf{x}]_\\mathcal{B}$；Example 5 一步求出 $\\dim\\operatorname{Col}A, \\dim\\operatorname{Nul}A$ 及两空间的一组基。", "p4": "5 分钟避坑：秩定理等号右边永远是**列数 $n$**，不是行数 $m$！"}}, {"id": "ldd028-3-12", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 3--3.1,3.2.pdf（史历老师 · §3.1–3.2 行列式余因子展开与行变换性质）", "sizeLabel": "1.12 MB · LDD028", "url": "https://drive.google.com/file/d/1AbCePUsg5Oyxr3oPQJsbqzM-YiUjPHvq/view?usp=drivesdk", "topics": "§3.1 §3.2 Determinants Cofactor Expansion Triangular Matrix Properties of Determinants det(AB)=det(A)det(B)", "parts": {"p1": "课堂定位：余因子展开法（优先挑含 0 最多的行/列）、三角阵行列式等于主对角元乘积，以及行变换对行列式的影响。", "p2": "三大行变换规则：倍加不变；交换两行变号（$\\times(-1)$）；某行乘 $k$ 则行列式乘 $k$（注意 $\\det(kA)=k^n\\det A$！）。", "p3": "核心乘法性质：$\\det(AB)=\\det(A)\\det(B)$、$\\det(A^T)=\\det(A)$、$\\det(A^{-1})=1/\\det(A)$；$A$ 可逆 $\\iff \\det A\\ne 0$。", "p4": "5 分钟避坑：$\\det(A+B)\\ne\\det A+\\det B$！高阶行列式一律先用行倍加化上三角，切忌硬展 4 阶。"}}, {"id": "ldd028-5-12", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 5 --5.1,5.2.pdf（史历老师 · §5.1–5.2 特征值、特征向量与特征方程）", "sizeLabel": "661 KB · LDD028", "url": "https://drive.google.com/file/d/1dQuuG0qsnwYoIMQ1Q9AdxiPH3YbRgp3e/view?usp=drivesdk", "topics": "§5.1 §5.2 Eigenvalues Eigenvectors Eigenspace Characteristic Equation det(A-lambda I)=0 Theorem 1 Theorem 2", "parts": {"p1": "课堂定位：特征值与特征向量定义（$A\\mathbf{x}=\\lambda\\mathbf{x},\\ \\mathbf{x}\\ne\\mathbf{0}$）、特征空间 $\\operatorname{Nul}(A-\\lambda I)$ 与特征方程 $\\det(A-\\lambda I)=0$。", "p2": "核心定理：Theorem 1 三角阵的特征值即主对角元；Theorem 2 不同特征值对应的特征向量线性无关；$A$ 不可逆 $\\iff 0$ 是特征值。", "p3": "课件经典例题：Example 4 求 $\\lambda=2$ 对应特征空间的一组基；Example 5 证明若 $\\lambda$ 是 $A$ 的特征值则 $\\lambda^{-1}$ 是 $A^{-1}$ 的特征值。", "p4": "5 分钟避坑：特征向量**绝不能是零向量**，但特征值 $\\lambda$ 可以是 $0$！且不能对 $A$ 先做行化简再求特征值（行等价改变特征值）。"}}, {"id": "ldd028-5-3", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 5 --5.3.pdf（史历老师 · §5.3 相似矩阵与对角化 A=PDP^-1）", "sizeLabel": "1.29 MB · LDD028", "url": "https://drive.google.com/file/d/1cFF2s05EmbwzZK7MrpfEWdPRJJIDOk1Z/view?usp=drivesdk", "topics": "§5.3 Diagonalization Similarity A=PDP^-1 Theorem 5 Theorem 6 Eigenvector Basis A^k", "parts": {"p1": "课堂定位：相似矩阵同特征多项式、对角化定理（Theorem 5：$n\\times n$ 阵可对角化 $\\iff$ 恰有 $n$ 个线性无关特征向量）及矩阵高次幂 $A^k=PD^kP^{-1}$。", "p2": "四步标准大题模板：Step 1 解 $\\det(A-\\lambda I)=0$ 求特征值 → Step 2 解 $(A-\\lambda I)\\mathbf{x}=\\mathbf{0}$ 求特征向量基 → Step 3 拼 $P$ → Step 4 按**完全相同列序**拼 $D$，并验算 $AP=PD$！", "p3": "课件经典例题：Example 1 用 $A=PDP^{-1}$ 一步求 $A^k$；Example 2 含二重根 $\\lambda=-2$ 的 $3\\times 3$ 矩阵完整对角化。", "p4": "5 分钟避坑：可对角化与可逆**毫无蕴含关系**！若某重特征值的几何重数（特征空间维数）< 代数重数，则不可对角化。"}}];
+    const BUILT_IN_COURSEWARE = [{"id": "drive-tb-mth026", "course": "mth026", "kind": "textbook", "sourceFolder": "Drive 课本", "name": "Calculus Textbook.pdf（Varberg, Purcell & Rigdon, Pearson 2015 · 806页）", "sizeLabel": "24.7 MB · 官方原版教材", "url": "https://drive.google.com/file/d/1FEhuhv5-rI0WyiJveXZqNJQL3oBvUasO/view?usp=drivesdk", "topics": "Calculus Early Transcendentals Textbook Ch1–Ch12 p.1–806 预备知识 极限 导数 定积分 积分技巧 级数 多元微积分", "parts": {"p1": "全书架构：Ch1 Preliminaries (p.1–70) → Ch2 Limits (p.71–118) → Ch3 Derivative (p.119–188) → Ch4 Applications (p.189–274) → Ch5 Definite Integral (p.275–334) → Ch6–12 (p.335–806)。", "p2": "期末考纲对齐：与 LDD026 Syllabus 完全一致，重点覆盖 §1.5–1.9、§2.1/2.3–2.7、§3.1–3.10、§4.1–4.4/4.6–4.8/4.10、§5.1–5.5、§7.1–7.2。", "p3": "高效刷书闭环：先看本站黑板精讲与原书 Example 推导 → 遮住答案独立手推 → 对照 LDD026 Public Slides 核对课堂例题与定理证明。", "p4": "全书拓展覆盖：Ch6（面积/体积/弧长/做功/质心）、§7.3–7.6（三角代换/部分分式）、Ch8–12（反常积分/泰勒级数/极坐标/梯度）已全部配齐例题与随堂自测。"}}, {"id": "drive-tb-mth028", "course": "mth028", "kind": "textbook", "sourceFolder": "Drive 课本", "name": "线代中文版课本.pdf（David C. Lay《线性代数及其应用》中文版）", "sizeLabel": "74.2 MB · 官方中文教材", "url": "https://drive.google.com/file/d/1MGVTGGBiNIbkrSSU3mi0flTZpH5Vqx7Z/view?usp=drivesdk", "topics": "Linear Algebra David C. Lay 线性代数 课本 Ch1–Ch7 线性方程组 矩阵代数 行列式 向量空间 特征值 对角化 正交 谱定理", "parts": {"p1": "全书架构：Ch1 线性方程组与线性变换 → Ch2 矩阵代数与子空间 → Ch3 行列式 → Ch4 一般向量空间 → Ch5 特征值与对角化 → Ch6 正交与最小二乘 → Ch7 对称矩阵谱定理。", "p2": "期末考纲对齐：与 LDD028 史历老师课件（MB 436）逐节对应，核心为 §1.1–1.5/1.7–1.9、§2.1–2.3/2.8–2.9、§3.1–3.2、§5.1–5.3。", "p3": "高效刷书闭环：中文版课本吃透定理几何直觉 → 用 LDD028 英文 PPT 熟悉考试英文术语（pivot, span, RREF, IMT, eigenspace, diagonalizable）。", "p4": "全书拓展覆盖：§2.4 分块矩阵、§3.3 克拉默法则、Ch4 基变换、Ch6 Gram-Schmidt 与最小二乘法、Ch7 谱定理与二次型均已配齐例题与自测。"}}, {"id": "drive-eap-guide", "course": "eap045", "kind": "handout", "sourceFolder": "Drive 资料", "name": "EAP口语资料（210页含考试要求结构以及答题模版和范文）.pdf", "sizeLabel": "108.9 MB · SCW1 完整指南", "url": "https://drive.google.com/file/d/1IIaPV5LaXPuoQIGxFDAm2y6HAewlShEv/view?usp=drivesdk", "topics": "EAP045 SCW1 Speaking Coursework Part 1 Individual Talk Part 2 Interview 10 Topics", "parts": {"p1": "官方结构：Part 1 为 2 选 1 话题（1 分钟准备 + 2 分钟陈述）；Part 2 围绕第 3 个不同话题展开 4 连问（无准备，限时 4 分钟）。", "p2": "高分框架：Stance（立场）→ Reason 1 + Concrete Example → Reason 2 + Counter-argument & Rebuttal → Concise Wrap-up。", "p3": "词块迁移：优先使用精确的学术连接词与 C1 词块（如 institutional accountability, tangible trade-off, long-term resilience）。", "p4": "考前实战：12/01 12:10 MA309提前 30 分钟入场带学生证，直接在本站 EAP045 模块计时实转练 2 轮即可。"}}, {"id": "ldd026-syllabus", "course": "mth026", "kind": "handout", "sourceFolder": "LDD026", "name": "MTH026 Calculus I - Syllabus and Teaching Plan.pdf（2026–2027 S1 官方教学大纲）", "sizeLabel": "44 KB · LDD026 大纲", "url": "https://drive.google.com/file/d/1p5An3RlcLY--cHfKFBp-Turhdr8LKNvj/view?usp=drivesdk", "topics": "Syllabus Teaching Plan W1–W13 L1–L13 §1.5–1.9 §2.1 §2.3–2.7 §3.1–3.10 §4.1–4.4 §4.6–4.8 §4.10 §5.1–5.5 §7.1–7.2 Final Review", "parts": {"p1": "全学期路线图：W1 L1 (§1.5–1.9) → W2–W4 L2–L4 (Ch2 极限连续) → W5–W6 L5–L6 (Ch3 导数全套) → W7–W9 L7–L9 (Ch4 极值/MVT/洛必达) → W10–W12 L10–L12 (Ch5 定积分 + §7.1–7.2) → W13 Final Review。", "p2": "课本页码精准映射：每一讲均标明 Varberg/Purcell/Rigdon 原书页码（如 P29–66, P71–116, P119–179, P189–255, P275–320, P385–396）。", "p3": "阶段测验节点：W4 Quiz 1 → W6 Quiz 2 → W8 期中 + Quiz 3 → W10 Quiz 4 → W12 Quiz 5（12/04 20:30 截止）。", "p4": "复习排兵布阵：直接按 L1–L12 顺序配合本站精讲过一遍，重点攻克 W9–W12 积分与洛必达高频大题。"}}, {"id": "ldd026-l1", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-1.pdf（L1 · Ch1 §1.5–1.9 函数与初等函数 · P29–66）", "sizeLabel": "330 KB · LDD026 W1 (40p)", "url": "https://drive.google.com/file/d/1x3vBi-UmrPuTjD33_cJFlf8Eiugi41P_/view?usp=drivesdk", "topics": "§1.5 §1.6 §1.7 §1.8 §1.9 Functions Domain Range Composition Inverse Exponential Logarithmic Trigonometric Inverse Trig P29–66", "parts": {"p1": "本讲覆盖：§1.5 函数与图像、§1.6 函数运算/复合与反函数、§1.7 指数与对数、§1.8 三角函数、§1.9 反三角函数（课本 P29–66）。", "p2": "核心考点：自然定义域求解、复合函数定义域 $D(g\\circ f)$、1-1 判定与反函数求法、反三角函数主值区间。", "p3": "课件经典例题：$f(x)=\\sqrt{x}, g(x)=x^2$ 比较 $f\\circ g=|x|$ 与 $g\\circ f=x\\ (x\\ge 0)$；复杂嵌套函数由内向外分解。", "p4": "5 分钟避坑：确定两个函数相等必须同时验证“对应法则相同 + 定义域完全一致”；$\\sqrt{x^2}=|x|$ 切勿丢绝对值。"}}, {"id": "ldd026-l2", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-2.pdf（L2 · Ch2 §2.1, §2.3 极限引入与极限运算法则 · P71–89）", "sizeLabel": "314 KB · LDD026 W2 (33p)", "url": "https://drive.google.com/file/d/1Do1KD_LDQLnkAIZajJWR6GwJ5Skid6Kd/view?usp=drivesdk", "topics": "§2.1 §2.3 Introduction to Limits Limit Theorems Main Limit Theorem Squeeze Theorem P71–77 P84–89", "parts": {"p1": "本讲覆盖：§2.1 极限直觉（瞬时速度/圆面积/弧长逼近）与 §2.3 极限运算法则（课本 P71–77, P84–89）。", "p2": "核心定理：Theorem 2.3A 主极限法则（和差积商幂根）、替换定理与夹逼定理（Squeeze Theorem）。", "p3": "课件经典例题：$\\lim_{x\\to 1}\\frac{x^3-1}{x-1}=3$（因式分解消去零因子）；左右极限不相等则双侧极限 DNE。", "p4": "5 分钟避坑：$\\lim_{x\\to c}f(x)$ 与 $f(c)$ 本身有无定义无关；直接代入分母为 0 时必须先化简消因子。"}}, {"id": "ldd026-l3", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-3.pdf（L3 · Ch2 §2.4–2.5 无穷极限、数列极限与三角极限 · P89–97）", "sizeLabel": "312 KB · LDD026 W3 (34p)", "url": "https://drive.google.com/file/d/13N8V6OunFfvantW8VmF5J2jwseRwXs_U/view?usp=drivesdk", "topics": "§2.4 §2.5 Limits at Infinity Infinite Limits Sequences Rationalization Trigonometric Limits sin(x)/x P89–97", "parts": {"p1": "本讲覆盖：§2.4 无穷远处极限、无穷极限与数列极限；§2.5 三角函数重要极限（课本 P89–97）。", "p2": "核心技巧：有理分式上下同除分母最高次幂；$\\infty-\\infty$ 根式型分子有理化；重要极限 $\\lim_{x\\to 0}\\frac{\\sin x}{x}=1$ 与 $\\lim_{x\\to 0}\\frac{1-\\cos x}{x}=0$。", "p3": "课件经典例题：$\\lim_{x\\to\\infty}(\\sqrt{x^2+2x}-x)=1$；$\\lim_{x\\to\\infty}\\frac{a_nx^n+\\dots}{b_nx^n+\\dots}=\\frac{a_n}{b_n}$。", "p4": "5 分钟避坑：$x\\to -\\infty$ 时 $\\sqrt{x^2}=-x$（带负号！），这是 MTH026 单选最高频失分点。"}}, {"id": "ldd026-l4", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-4.pdf（L4 · Ch2 §2.6–2.7 指数对数极限、重要极限 e 与连续性 · P98–116）", "sizeLabel": "289 KB · LDD026 W4 (31p)", "url": "https://drive.google.com/file/d/1sip99UhjR2I3KSs9dQue3rnJx0Lx2JaU/view?usp=drivesdk", "topics": "§2.6 §2.7 Natural Exponential Natural Log Euler Number e Second Important Limit Continuity IVT P98–116", "parts": {"p1": "本讲覆盖：§2.6 自然指数/对数函数、连续复利与第二重要极限 $e$；§2.7 函数连续性与介值定理 IVT（课本 P98–116）。", "p2": "核心公式：$\\lim_{n\\to\\infty}(1+\\frac{1}{n})^n = \\lim_{h\\to 0}(1+h)^{1/h} = e$；连续三条件 $f(c)$ 存在、极限存在且两者相等。", "p3": "课件经典例题：$\\lim_{n\\to\\infty}(\\frac{n-2}{n})^{3n}=e^{-6}$；利用 IVT 证明方程在闭区间内至少有一实根。", "p4": "5 分钟避坑：套第二重要极限时必须配平指数使其与底数增量互为倒数；判定分段点连续必须分别算左右极限。"}}, {"id": "ldd026-l5", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-5.pdf（L5 · Ch3 §3.1–3.6 导数定义、求导法则、链式法则与高阶导 · P119–156）", "sizeLabel": "303 KB · LDD026 W5 (44p)", "url": "https://drive.google.com/file/d/1FzeP-Xn3hEUCMbJquEYB4VYTkQWP1cUP/view?usp=drivesdk", "topics": "§3.1 §3.2 §3.3 §3.4 §3.5 §3.6 Tangent Line Derivative Rules Product Quotient Trig Derivatives Chain Rule Higher-Order P119–156", "parts": {"p1": "本讲覆盖：§3.1–3.2 切线与导数定义、§3.3 四则求导、§3.4 三角函数求导、§3.5 链式法则、§3.6 高阶导数（课本 P119–156）。", "p2": "核心公式：乘积法则 $(fg)'=f'g+fg'$、商法则 $(f/g)'=\\frac{f'g-fg'}{g^2}$、链式法则 $(f(g(x)))'=f'(g(x))g'(x)$。", "p3": "课件经典例题：用导数定义求 $f(x)=x^3+7x$ 的导数；多重复合函数逐层剥洋葱求导。", "p4": "5 分钟避坑：可导必连续，但连续不一定可导（如 $|x|$ 在 0 处有尖点）；商法则分子减号顺序切勿写反。"}}, {"id": "ldd026-l6", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-6.pdf（L6 · Ch3 §3.7–3.10 隐函数求导、相关变化率、指对与反三角导数 · P156–179）", "sizeLabel": "253 KB · LDD026 W6 (30p)", "url": "https://drive.google.com/file/d/1EmHLdVRHXgJyGOTIInP1bxvj5v7Eq1Mm/view?usp=drivesdk", "topics": "§3.7 §3.8 §3.9 §3.10 Inverse Function Theorem Exponential Logarithmic Inverse Trig Implicit Differentiation Related Rates P156–179", "parts": {"p1": "本讲覆盖：§3.9 指数/对数导数与反函数求导定理、§3.10 反三角函数导数、§3.7 隐函数求导、§3.8 相关变化率（课本 P156–179）。", "p2": "核心公式：$(f^{-1})'(y)=\\frac{1}{f'(f^{-1}(y))}$；$(\\ln x)'=\\frac{1}{x}$；$(\\arcsin x)'=\\frac{1}{\\sqrt{1-x^2}}$；$(\\arctan x)'=\\frac{1}{1+x^2}$。", "p3": "课件经典例题：$f(x)=x^5+2x+1$ 求 $(f^{-1})'(4)=\\frac{1}{f'(1)}=\\frac{1}{7}$（重点提示 $\\ne 1/f'(4)$！）；$y^3+7y=x^3$ 隐函数求导。", "p4": "5 分钟避坑：隐函数对 $y$ 求导后必乘 $dy/dx$；相关变化率必须先对时间 $t$ 求导，最后一步才能代入瞬时数值！"}}, {"id": "ldd026-l7", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-7.pdf（L7 · Ch4 §4.1–4.2 最值存在定理、驻点、单调性与凹凸性 · P189–200）", "sizeLabel": "303 KB · LDD026 W7 (31p)", "url": "https://drive.google.com/file/d/1MTkwGG1MW3GHrt0ktqdQ8-hjQDswrabj/view?usp=drivesdk", "topics": "§4.1 §4.2 Maxima Minima Critical Points Stationary Singular Monotonicity Concavity Inflection Point P189–200", "parts": {"p1": "本讲覆盖：§4.1 闭区间最值存在定理与临界点定理、§4.2 一阶导单调性与二阶导凹凸性/拐点（课本 P189–200）。", "p2": "三类临界点：端点（end points）+ 驻点（$f'(c)=0$）+ 奇点（$f'(c)$ 不存在），缺一不可。", "p3": "课件经典例题：求 $f(x)=-2x^3+3x^2$ 在 $[-1/2, 2]$ 上的全部临界点与全局最值。", "p4": "5 分钟避坑：拐点必须满足 $f''$ 左右变号，仅有 $f''(c)=0$ 不足以判定拐点（如 $x^4$ 在 $0$ 处）。"}}, {"id": "ldd026-l8", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-8.pdf（L8 · Ch4 §4.3–4.4 局部极值一二阶判别与优化应用题 · P200–216）", "sizeLabel": "299 KB · LDD026 W8 (39p)", "url": "https://drive.google.com/file/d/1ZYE7tQqv3Wo38JchianQj2vK0cjAWHlp/view?usp=drivesdk", "topics": "§4.3 §4.4 Local Extrema First Derivative Test Second Derivative Test Optimization Practical Problems P200–216", "parts": {"p1": "本讲覆盖：§4.3 局部极值（一阶导变号判别法 + 二阶导判别法）、§4.4 实际最优化应用题（课本 P200–216）。", "p2": "判别法则：$f'(c)=0$ 且 $f''(c)<0\\Rightarrow$ 极大值，$f''(c)>0\\Rightarrow$ 极小值；若 $f''(c)=0$ 则退回一阶导符号表。", "p3": "课件经典例题：$f(x)=(\\sin x)^{2/3}$ 在奇点 $x=0$ 取极小值、在驻点 $x=\\pi/2$ 取极大值。", "p4": "5 分钟避坑：优化应用题一定要先写出可行定义域并检查边界值，避免求出的驻点不在实际区间内。"}}, {"id": "ldd026-l9", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-9.pdf（L9 · Ch4 §4.6–4.8 罗尔/拉格朗日中值定理与洛必达法则 · P225–241）", "sizeLabel": "312 KB · LDD026 W9 (31p)", "url": "https://drive.google.com/file/d/19sFvVZVNXIMyx7gnXILFMP6-gyd0Su-g/view?usp=drivesdk", "topics": "§4.6 §4.7 §4.8 Rolle Theorem Mean Value Theorem MVT Indeterminate Forms L'Hopital Rule P225–241", "parts": {"p1": "本讲覆盖：§4.6 罗尔定理与拉格朗日中值定理（MVT）、§4.7 $0/0$ 型洛必达法则、§4.8 其他不定式 $\\infty/\\infty, 0\\cdot\\infty, \\infty-\\infty, 1^\\infty$（课本 P225–241）。", "p2": "核心证明思路：构造 $s(x)=f(x)-g(x)$（曲线减割线）使端点值为 0，直接由罗尔定理推出 MVT！", "p3": "课件经典例题：$s(t)=t^2-t-2$ 在 $[3,6]$ 上求瞬时速度等于平均速度的时刻 $t=9/2$；各类不定式化 $0/0$ 洛必达。", "p4": "5 分钟避坑：每次使用洛必达法则前必须先确认分子分母同时趋于 0 或同时趋于 $\\infty$，严禁对非不定式求导！"}}, {"id": "ldd026-l10", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-10.pdf（L10 · §4.10 原函数不定积分 & Ch5 §5.1–5.2 定积分定义 · P248–292）", "sizeLabel": "345 KB · LDD026 W10 (51p)", "url": "https://drive.google.com/file/d/1dyWlwYC9Ik6O-JLGVTUNQECgy-ma9Z8h/view?usp=drivesdk", "topics": "§4.10 §5.1 §5.2 Antiderivatives Indefinite Integral Power Rule Linearity Area Riemann Sum Definite Integral P248–255 P275–292", "parts": {"p1": "本讲覆盖：§4.10 原函数与不定积分（9 条基本公式 + 线性性）、§5.1 面积引入与求和记号、§5.2 黎曼和与定积分定义（课本 P248–255, P275–292）。", "p2": "核心公式：$\\int x^r dx=\\frac{x^{r+1}}{r+1}+C\\ (r\\ne -1)$、$\\int \\frac{1}{x}dx=\\ln|x|+C$、$\\int \\frac{dx}{\\sqrt{1-x^2}}=\\arcsin x+C$、$\\int\\frac{dx}{1+x^2}=\\arctan x+C$。", "p3": "课件经典例题：用线性性拆分 $\\int(3x^2+4x-2)dx$ 与 $\\int(t^{-2}+\\sqrt{t})dt$；用黎曼和极限计算简单定积分。", "p4": "5 分钟避坑：不定积分切勿漏写常数 $+C$；$\\int \\frac{1}{x}dx$ 切勿漏写绝对值 $|x|$。"}}, {"id": "ldd026-l11", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-11.pdf（L11 · Ch5 §5.3–5.4 微积分第一/第二基本定理与换元积分 · P292–312）", "sizeLabel": "282 KB · LDD026 W11 (39p)", "url": "https://drive.google.com/file/d/1VcP4F5LuaOLAGfkKZx0jibmaZFIAyxp1/view?usp=drivesdk", "topics": "§5.3 §5.4 First Fundamental Theorem of Calculus FFTC Second Fundamental Theorem SFTC Newton-Leibniz Substitution P292–312", "parts": {"p1": "本讲覆盖：§5.3 微积分第一基本定理（变上限积分求导 FFTC）、§5.4 第二基本定理（牛顿-莱布尼茨公式）与定积分换元法（课本 P292–312）。", "p2": "期末必考核心：$\\frac{d}{dx}\\int_a^{u(x)}f(t)dt = f(u(x))\\cdot u'(x)$；若 $x$ 在下限必须先交换上下限加负号！", "p3": "课件经典例题：$\\frac{d}{dx}\\int_0^x e^{t^2}dt=e^{x^2}$；$\\frac{d}{dx}\\int_x^4 \\tan^2 u\\cos u\\,du=-\\tan^2 x\\cos x$。", "p4": "5 分钟避坑：定积分换元 $u=g(x)$ 时必须同步更换积分上下限 $g(a)\\to g(b)$，算完无需再代回 $x$。"}}, {"id": "ldd026-l12", "course": "mth026", "kind": "ppt", "sourceFolder": "LDD026", "name": "MTH026_Public_Slides_2026-12.pdf（L12 · §5.5 积分中值与对称性 & §7.1–7.2 基本积分与分部积分 · P313–396）", "sizeLabel": "325 KB · LDD026 W12 (44p)", "url": "https://drive.google.com/file/d/1QPeF7U7uVG3vjsfpV2_lZMgZAGheG97B/view?usp=drivesdk", "topics": "§5.5 §7.1 §7.2 Mean Value Theorem for Integrals Average Value Symmetry Basic Integration Rules Integration by Parts P313–320 P385–396", "parts": {"p1": "本讲覆盖：§5.5 函数平均值、积分中值定理与奇偶对称性、§7.1 基本积分技巧、§7.2 分部积分（课本 P313–320, P385–396）。", "p2": "核心公式：平均值 $\\bar{f}=\\frac{1}{b-a}\\int_a^b f(x)dx$；对称区间 $[-a,a]$ 上奇函数积分为 0、偶函数为 $2\\int_0^a$；分部积分 $\\int u\\,dv=uv-\\int v\\,du$（LIATE 选 $u$ 顺序）。", "p3": "课件经典例题：求 $f(x)=x\\sin(x^2)$ 在 $[0,\\sqrt{\\pi}]$ 上的平均值 $=\\frac{1}{\\sqrt{\\pi}}$；$f(x)=x^2$ 在 $[-3,3]$ 上求满足积分中值定理的 $c=\\pm\\sqrt{3}$。", "p4": "5 分钟避坑：分部积分遇到 $e^x\\sin x$ 类循环型，连续分部两次后移项合并求解即可，切勿陷入死循环。"}}, {"id": "ldd028-1-1", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 1--1.1.pdf（史历老师 · §1.1 线性方程组与增广矩阵初等行变换）", "sizeLabel": "745 KB · LDD028", "url": "https://drive.google.com/file/d/1Am2nn1U-uIp8c1J0I2_yBKbekOUbzRwz/view?usp=drivesdk", "topics": "§1.1 Systems of Linear Equations Augmented Matrix Coefficient Matrix Consistent Inconsistent Elementary Row Operations 史历 MB436", "parts": {"p1": "课堂定位：史历老师（MB 436 · Office Hours Tues/Wed 4–6pm）开篇讲解线性方程组、解集三态（无解/唯一解/无穷多解）与增广矩阵。", "p2": "核心概念：相容（consistent）vs 不相容（inconsistent）；增广矩阵 $[A\\mid\\mathbf{b}]$ 与系数矩阵 $A$ 的尺寸 $m\\times n$（先行后列）。", "p3": "课件经典例题：三元方程组通过倍加、数乘、换行三类初等行变换化为上三角回代求解。", "p4": "5 分钟避坑：行变换等价于同解变形，只要某行出现 $[0\\ 0\\ \\cdots\\ 0\\mid c]\\ (c\\ne 0)$ 立即判定无解！"}}, {"id": "ldd028-1-2", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 1--1.2.pdf（史历老师 · §1.2 行化简、阶梯形与主元位置）", "sizeLabel": "1.66 MB · LDD028", "url": "https://drive.google.com/file/d/1d9WskkTrqtVPZ2Mg0tI33591ebOlRtPN/view?usp=drivesdk", "topics": "§1.2 Row Reduction Echelon Form REF RREF Pivot Position Pivot Column Basic Free Variables Theorem 1", "parts": {"p1": "课堂定位：区分行阶梯形（REF）与简化行阶梯形（RREF），掌握主元（pivot）与主元列判定存在性/唯一性。", "p2": "核心定理：Theorem 1 任何矩阵的 RREF 唯一；有自由变量且相容 $\\iff$ 无穷多解；最右列为主元列 $\\iff$ 无解。", "p3": "课件经典例题：Example 2–3 从上往下化 REF、再从下往上回消化 RREF 的完整手算步骤。", "p4": "5 分钟避坑：写 RREF 必须同时满足“主元全为 1”且“主元所在列其余元素全为 0”。"}}, {"id": "ldd028-1-3", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 1--1.3.pdf（史历老师 · §1.3 向量方程、线性组合与张成空间 Span）", "sizeLabel": "1.09 MB · LDD028", "url": "https://drive.google.com/file/d/1ahEFR3T1Al_ct5qSIZDjcz6Xe3Xiqb2B/view?usp=drivesdk", "topics": "§1.3 Vector Equations Linear Combinations Span Rn", "parts": {"p1": "课堂定位：把线性方程组等价改写为向量方程 $x_1\\mathbf{a}_1+\\dots+x_n\\mathbf{a}_n=\\mathbf{b}$，引出核心概念 $\\operatorname{Span}\\{\\mathbf{v}_1,\\dots,\\mathbf{v}_p\\}$。", "p2": "核心判定：$\\mathbf{b}\\in\\operatorname{Span}\\{\\mathbf{a}_1,\\dots,\\mathbf{a}_n\\}\\iff$ 增广阵 $[\\mathbf{a}_1\\ \\dots\\ \\mathbf{a}_n\\mid\\mathbf{b}]$ 相容有解。", "p3": "课件经典例题：给定 $\\mathbf{a}_1,\\mathbf{a}_2,\\mathbf{b}$ 判断 $\\mathbf{b}$ 能否写成线性组合；方程组与向量方程双向互译。", "p4": "5 分钟避坑：$\\operatorname{Span}\\{\\mathbf{v}_1,\\mathbf{v}_2\\}$ 在 $\\mathbb{R}^3$ 中若两向量不共线则为过原点的平面（含无穷多向量，别与集合元素个数混淆）。"}}, {"id": "ldd028-1-4", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 1--1.4.pdf（史历老师 · §1.4 矩阵方程 Ax=b 与 Theorem 4 四等价命题）", "sizeLabel": "1.19 MB · LDD028", "url": "https://drive.google.com/file/d/1_jYfYg-qxc8gl0CYwyQE4N86rSw2sasO/view?usp=drivesdk", "topics": "§1.4 Matrix Equation Ax=b Theorem 3 Theorem 4 Theorem 5 Span Rm Pivot in Every Row", "parts": {"p1": "课堂定位：建立“线性方程组 ⇔ 向量方程 ⇔ 矩阵方程 $A\\mathbf{x}=\\mathbf{b}$”三位一体等价转换，以及列张成 $\\mathbb{R}^m$ 的充要条件。", "p2": "核心定理：Theorem 4（$m\\times n$ 矩阵 $A$）：对任意 $\\mathbf{b}\\in\\mathbb{R}^m$ 均有解 $\\iff$ 列张成 $\\mathbb{R}^m \\iff A$ 的**每一行**都有主元位置（必有 $m\\le n$）。", "p3": "课件经典例题：Example 3 按列线性组合与按行点积两种方式算 $A\\mathbf{x}$；Example 8 判断 $A$ 的列是否张成 $\\mathbb{R}^3$。", "p4": "5 分钟避坑：Theorem 4 说的是系数矩阵 $A$ 每行有主元（不是增广阵 $[A\\mid\\mathbf{b}]$！）。"}}, {"id": "ldd028-1-5", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 1--1.5.pdf（史历老师 · §1.5 齐次与非齐次方程组解集与参数向量形式）", "sizeLabel": "1.56 MB · LDD028", "url": "https://drive.google.com/file/d/1NJAqG1JaKsfa4MvkKSVA3NC_X0wIKSGX/view?usp=drivesdk", "topics": "§1.5 Solution Sets Homogeneous Nonhomogeneous Parametric Vector Form Trivial Nontrivial Theorem 6", "parts": {"p1": "课堂定位：掌握齐次方程 $A\\mathbf{x}=\\mathbf{0}$ 的通解（参数向量形式）与非齐次方程 $A\\mathbf{x}=\\mathbf{b}$ 解集平移结构。", "p2": "核心定理：Theorem 6 若 $A\\mathbf{p}=\\mathbf{b}$，则 $A\\mathbf{x}=\\mathbf{b}$ 的全部解为 $\\mathbf{x}=\\mathbf{p}+\\mathbf{v}_h$（特解 + 对应齐次通解）。", "p3": "课件经典例题：Example 1–6 对比 $A\\mathbf{x}=\\mathbf{0}$ 与 $A\\mathbf{x}=\\mathbf{b}$ 的参数向量形式，几何上为过原点的线/面沿 $\\mathbf{p}$ 平移。", "p4": "5 分钟避坑：齐次方程永远至少有零解（平凡解）；有非平凡解 $\\iff$ 至少存在一个自由变量。"}}, {"id": "ldd028-1-7", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 1--1.7.pdf（史历老师 · §1.7 线性相关与线性无关）", "sizeLabel": "726 KB · LDD028", "url": "https://drive.google.com/file/d/17tONkvZkssl9UoZz-xTKzrNctu8TJrgo/view?usp=drivesdk", "topics": "§1.7 Linear Independence Linear Dependence Theorem 7 Theorem 8 Theorem 9 Pivot in Every Column", "parts": {"p1": "课堂定位：理解向量组线性无关的定义与快速判别法（含 1 个向量、2 个向量、$p>n$ 必相关、含零向量必相关）。", "p2": "核心定理：$A$ 的列线性无关 $\\iff A\\mathbf{x}=\\mathbf{0}$ 只有零解 $\\iff A$ 的**每一列**都有主元；Theorem 8 若向量个数 $p > $ 维数 $n$ 必线性相关！", "p3": "课件经典例题：Example 1 找线性相关关系式 $4\\mathbf{v}_1-2\\mathbf{v}_2+2\\mathbf{v}_3=\\mathbf{0}$；Example 3 求参数 $h$ 使向量组线性相关。", "p4": "5 分钟避坑：Theorem 7 说“至少有一个向量是其余向量的线性组合”，绝不是“每一个向量都是前面向量的线性组合”！"}}, {"id": "ldd028-1-89", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 1.8、1.9.pdf（史历老师 · §1.8–1.9 线性变换与标准矩阵、单射与满射）", "sizeLabel": "514 KB · LDD028", "url": "https://drive.google.com/file/d/16hcxVxId8AbhDYWlGd8NROnDLsBuQDo7/view?usp=drivesdk", "topics": "§1.8 §1.9 Linear Transformations Matrix Transformation Standard Matrix Onto One-to-One Domain Codomain Range", "parts": {"p1": "课堂定位：理解映射 $T:\\mathbb{R}^n\\to\\mathbb{R}^m$ 的定义域/上域/值域、线性变换两条件，以及标准矩阵 $A=[T(\\mathbf{e}_1)\\ \\cdots\\ T(\\mathbf{e}_n)]$。", "p2": "核心判别（必考！）：$T$ 是满射（onto $\\mathbb{R}^m$）$\\iff A$ 每行有主元（列张成 $\\mathbb{R}^m$）；$T$ 是单射（one-to-one）$\\iff A$ 每列有主元（列线性无关）。", "p3": "课件经典例题：Example 3 算像 $T(\\mathbf{u})$、找原像与判断 $\\mathbf{c}$ 是否在值域中；Example 4 投影矩阵变换。", "p4": "5 分钟避坑：线性变换必满足 $T(\\mathbf{0})=\\mathbf{0}$，凡是带平移或非线性项（如 $\\sin(x_1+x_2)$）直接秒判非线性！"}}, {"id": "ldd028-2-1", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 2--2.1.pdf（史历老师 · §2.1 矩阵运算、矩阵乘法与转置性质）", "sizeLabel": "762 KB · LDD028", "url": "https://drive.google.com/file/d/12e2Q-FuckrVpqJQi9CH_AaAB_z8fpC4l/view?usp=drivesdk", "topics": "§2.1 Matrix Operations Matrix Multiplication Transpose Theorem 1 Theorem 2 Theorem 3 Warnings AB!=BA", "parts": {"p1": "课堂定位：矩阵线性运算、复合映射视角的矩阵乘法 $AB=[A\\mathbf{b}_1\\ \\cdots\\ A\\mathbf{b}_p]$、矩阵幂与转置 $A^T$。", "p2": "三大经典警告（判断题必考）：① 一般 $AB\\ne BA$；② 消去律不成立（$AB=AC\\not\\Rightarrow B=C$）；③ $AB=0\\not\\Rightarrow A=0$ 或 $B=0$！", "p3": "课件经典例题：Theorem 3 转置穿脱法则 $(AB)^T=B^TA^T$（顺序颠倒！）；构造非零阵反例证 $AB=0$。", "p4": "5 分钟避坑：判断题遇到 $(A+B)^2=A^2+2AB+B^2$ 直接判 False，因为展开是 $A^2+AB+BA+B^2$。"}}, {"id": "ldd028-2-2", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 2--2.2.pdf（史历老师 · §2.2 逆矩阵、初等矩阵与 [A|I] 求逆算法）", "sizeLabel": "615 KB · LDD028", "url": "https://drive.google.com/file/d/18oyZVxklJuxXnSSv4bE5K47lZcCzFb07/view?usp=drivesdk", "topics": "§2.2 Inverse of a Matrix Elementary Matrices Algorithm [A|I] Theorem 4 ad-bc", "parts": {"p1": "课堂定位：二阶逆公式、逆矩阵穿脱法则 $(AB)^{-1}=B^{-1}A^{-1}$、三类初等矩阵及其逆，以及 $[A\\mid I]\\sim[I\\mid A^{-1}]$ 算法。", "p2": "核心结论：每个初等矩阵均可逆且其逆为同类初等矩阵；对 $A$ 做行变换等价于左乘初等矩阵 $E$。", "p3": "课件经典例题：Example 1 用 $[A\\mid I]\\to[I\\mid A^{-1}]$ 完整手算 $3\\times 3$ 逆矩阵。", "p4": "5 分钟避坑：$(AB)^{-1}=B^{-1}A^{-1}$ 顺序必须反转；若行化简 $[A\\mid I]$ 左侧出现全零行，则 $A$ 不可逆。"}}, {"id": "ldd028-2-3", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 2--2.3.pdf（史历老师 · §2.3 可逆矩阵定理 IMT 十二等价命题）", "sizeLabel": "1.41 MB · LDD028", "url": "https://drive.google.com/file/d/1gK2RSazkKGaXejUYLb9Kd93OteL3vOWb/view?usp=drivesdk", "topics": "§2.3 Characterizations of Inverse Matrices Invertible Matrix Theorem IMT Theorem 8 True or False", "parts": {"p1": "课堂定位：全书最核心枢纽定理——Theorem 8 可逆矩阵定理（IMT），把 Ch1–Ch2 全部概念串成 12 条等价命题。", "p2": "核心推论：对方阵 $A,B$，只要单边满足 $AB=I$ 即可直接推出 $A,B$ 都可逆且互为逆矩阵（$BA=I$）。", "p3": "课件高频判断题：史历老师 PPT 专页 6 道 T/F（如“$A\\mathbf{x}=\\mathbf{0}$ 无穷解能否推 $A\\mathbf{x}=\\mathbf{b}$ 无穷解？”→ False，可能无解！）。", "p4": "5 分钟避坑：IMT 仅适用于 $n\\times n$ **方阵**！题目若未给方阵前提，绝不能乱套 IMT。"}}, {"id": "ldd028-2-8", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 2--2.8.pdf（史历老师 · §2.8 子空间、列空间 Col A、零空间 Nul A 与基）", "sizeLabel": "1.96 MB · LDD028", "url": "https://drive.google.com/file/d/1NzsCtEndINGpU-uABYDf64d7vRug-16c/view?usp=drivesdk", "topics": "§2.8 Subspaces of Rn Column Space Col A Null Space Nul A Basis Pivot Columns", "parts": {"p1": "课堂定位：子空间三条件（含零、加法封闭、数乘封闭）、$\\operatorname{Col}A$ 与 $\\operatorname{Nul}A$ 的定义及求基方法。", "p2": "求基铁律：$\\operatorname{Col}A$ 的基必须取**原矩阵 $A$** 的主元列（严禁取行化简后的列！）；$\\operatorname{Nul}A$ 的基即 $A\\mathbf{x}=\\mathbf{0}$ 参数向量形式中的方向向量。", "p3": "课件经典例题：第一象限不是子空间（数乘负标量不封闭）；Example 7 判断 $\\mathbf{u},\\mathbf{v}$ 是否在 $\\operatorname{Col}A$ 中（先看维数再解 $A\\mathbf{x}=\\mathbf{v}$）。", "p4": "5 分钟避坑：$\\operatorname{Col}A\\subseteq\\mathbb{R}^m$ 而 $\\operatorname{Nul}A\\subseteq\\mathbb{R}^n$，做题第一步先核对向量维数！"}}, {"id": "ldd028-2-9", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 2--2.9.pdf（史历老师 · §2.9 坐标向量、子空间维数与秩定理 Rank Theorem）", "sizeLabel": "1.29 MB · LDD028", "url": "https://drive.google.com/file/d/1E57bP_JJo9Cc9GzaK25hvaVPjUJCA9cR/view?usp=drivesdk", "topics": "§2.9 Dimension and Rank Coordinate Vector [x]B Unique Representation Theorem Rank Theorem dim Col A dim Nul A", "parts": {"p1": "课堂定位：基坐标向量 $[\\mathbf{x}]_\\mathcal{B}$、子空间维数 $\\dim H$、矩阵秩 $\\operatorname{rank}A$ 与秩-零化度定理。", "p2": "必考黄金公式：$\\operatorname{rank}A = \\dim\\operatorname{Col}A = $ 主元列数；$\\dim\\operatorname{Nul}A = $ 自由变量数；$\\operatorname{rank}A + \\dim\\operatorname{Nul}A = n$（总列数）！", "p3": "课件经典例题：Example 1–2 求坐标向量 $[\\mathbf{x}]_\\mathcal{B}$；Example 5 一步求出 $\\dim\\operatorname{Col}A, \\dim\\operatorname{Nul}A$ 及两空间的一组基。", "p4": "5 分钟避坑：秩定理等号右边永远是**列数 $n$**，不是行数 $m$！"}}, {"id": "ldd028-3-12", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 3--3.1,3.2.pdf（史历老师 · §3.1–3.2 行列式余因子展开与行变换性质）", "sizeLabel": "1.12 MB · LDD028", "url": "https://drive.google.com/file/d/1AbCePUsg5Oyxr3oPQJsbqzM-YiUjPHvq/view?usp=drivesdk", "topics": "§3.1 §3.2 Determinants Cofactor Expansion Triangular Matrix Properties of Determinants det(AB)=det(A)det(B)", "parts": {"p1": "课堂定位：余因子展开法（优先挑含 0 最多的行/列）、三角阵行列式等于主对角元乘积，以及行变换对行列式的影响。", "p2": "三大行变换规则：倍加不变；交换两行变号（$\\times(-1)$）；某行乘 $k$ 则行列式乘 $k$（注意 $\\det(kA)=k^n\\det A$！）。", "p3": "核心乘法性质：$\\det(AB)=\\det(A)\\det(B)$、$\\det(A^T)=\\det(A)$、$\\det(A^{-1})=1/\\det(A)$；$A$ 可逆 $\\iff \\det A\\ne 0$。", "p4": "5 分钟避坑：$\\det(A+B)\\ne\\det A+\\det B$！高阶行列式一律先用行倍加化上三角，切忌硬展 4 阶。"}}, {"id": "ldd028-5-12", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 5 --5.1,5.2.pdf（史历老师 · §5.1–5.2 特征值、特征向量与特征方程）", "sizeLabel": "661 KB · LDD028", "url": "https://drive.google.com/file/d/1dQuuG0qsnwYoIMQ1Q9AdxiPH3YbRgp3e/view?usp=drivesdk", "topics": "§5.1 §5.2 Eigenvalues Eigenvectors Eigenspace Characteristic Equation det(A-lambda I)=0 Theorem 1 Theorem 2", "parts": {"p1": "课堂定位：特征值与特征向量定义（$A\\mathbf{x}=\\lambda\\mathbf{x},\\ \\mathbf{x}\\ne\\mathbf{0}$）、特征空间 $\\operatorname{Nul}(A-\\lambda I)$ 与特征方程 $\\det(A-\\lambda I)=0$。", "p2": "核心定理：Theorem 1 三角阵的特征值即主对角元；Theorem 2 不同特征值对应的特征向量线性无关；$A$ 不可逆 $\\iff 0$ 是特征值。", "p3": "课件经典例题：Example 4 求 $\\lambda=2$ 对应特征空间的一组基；Example 5 证明若 $\\lambda$ 是 $A$ 的特征值则 $\\lambda^{-1}$ 是 $A^{-1}$ 的特征值。", "p4": "5 分钟避坑：特征向量**绝不能是零向量**，但特征值 $\\lambda$ 可以是 $0$！且不能对 $A$ 先做行化简再求特征值（行等价改变特征值）。"}}, {"id": "ldd028-5-3", "course": "mth028", "kind": "ppt", "sourceFolder": "LDD028", "name": "CH 5 --5.3.pdf（史历老师 · §5.3 相似矩阵与对角化 A=PDP^-1）", "sizeLabel": "1.29 MB · LDD028", "url": "https://drive.google.com/file/d/1cFF2s05EmbwzZK7MrpfEWdPRJJIDOk1Z/view?usp=drivesdk", "topics": "§5.3 Diagonalization Similarity A=PDP^-1 Theorem 5 Theorem 6 Eigenvector Basis A^k", "parts": {"p1": "课堂定位：相似矩阵同特征多项式、对角化定理（Theorem 5：$n\\times n$ 阵可对角化 $\\iff$ 恰有 $n$ 个线性无关特征向量）及矩阵高次幂 $A^k=PD^kP^{-1}$。", "p2": "四步标准大题模板：Step 1 解 $\\det(A-\\lambda I)=0$ 求特征值 → Step 2 解 $(A-\\lambda I)\\mathbf{x}=\\mathbf{0}$ 求特征向量基 → Step 3 拼 $P$ → Step 4 按**完全相同列序**拼 $D$，并验算 $AP=PD$！", "p3": "课件经典例题：Example 1 用 $A=PDP^{-1}$ 一步求 $A^k$；Example 2 含二重根 $\\lambda=-2$ 的 $3\\times 3$ 矩阵完整对角化。", "p4": "5 分钟避坑：可对角化与可逆**毫无蕴含关系**！若某重特征值的几何重数（特征空间维数）< 代数重数，则不可对角化。"}}];
 
     
     // =========================================================================
@@ -2697,8 +2754,8 @@
     "shortDate": "12/01 12:10",
     "islandLabel": "SCW1 · 12/01 12:10 MA309",
     "badge": "🎙️ 明日中午核心战 · 12/01 12:10",
-    "title": "EAP045 口语 SCW1 · MA309（EAP045-41 组）",
-    "desc": "明天中午 12:10 开考，请提前 30 分钟到 MA309 候考并携带学生证。",
+    "title": "EAP045 口语 SCW1 · MA309",
+    "desc": "Dongyu.Li（学号 2687728）· 明天中午 12:10 开考，11:40 前携学生证到 MA309 候考。",
     "ctaLabel": "进入 EAP045 口语实战模拟 →",
     "ctaView": "eap045",
     "heroClass": "hero-eap"
@@ -2764,6 +2821,20 @@
     "heroClass": "hero-m28"
   }
 ];
+
+    function getTodayDateKey(nowMs = Date.now()) {
+      const dt = new Date(nowMs);
+      return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+    }
+
+    function getCompletedDayStreak() {
+      if (!state.completedTasks || typeof state.completedTasks !== 'object') return 0;
+      const days = new Set();
+      Object.keys(state.completedTasks).forEach(k => {
+        if (state.completedTasks[k] && /^\d{4}-\d{2}-\d{2}:sci-b/.test(k)) days.add(k.slice(0, 10));
+      });
+      return days.size;
+    }
 
     function getLivePriorityState() {
       const now = Date.now();
@@ -2886,14 +2957,7 @@
 ];
 
 
-    const QUESTIONS = [
-      { id: 'q-m26-1', course: 'MTH026', part: 'Part A · 单选（3分）', type: 'mcq', chapter: 'Ch2', prompt: 'Evaluate: $$\\lim_{x\\to -\\infty} \\frac{\\sqrt{9x^2 - 2x}}{2x + 5}$$', options: ['$\\frac{3}{2}$', '$-\\frac{3}{2}$', '$\\frac{9}{2}$', 'DNE'], answer: 1, explanation: 'Since $x<0$, $\\sqrt{x^2}=-x$, giving $\\frac{-\\sqrt{9-2/x}}{2+5/x}\\to -\\frac{3}{2}$.' },
-      { id: 'q-m26-3', course: 'MTH026', part: 'Part A · 单选（3分）', type: 'mcq', chapter: 'Ch5', prompt: 'If $g(x) = \\int_{x^2}^{5} \\sin(t^3)\\,dt$, find $g\'(x)$.', options: ['$2x\\sin(x^6)$', '$-2x\\sin(x^6)$', '$-\\sin(x^6)$', '$3x^2\\cos(x^6)$'], answer: 1, explanation: 'Swap limits: $g(x)=-\\int_5^{x^2}\\sin(t^3)\\,dt \\implies g\'(x)=-2x\\sin(x^6)$.' },
-      { id: 'q-m26-6', course: 'MTH026', part: 'Part B · 综合大题（步骤自查）', type: 'long', chapter: 'Ch5', prompt: 'Evaluate with full steps: $$\\int_0^1 x e^{2x}\\,dx$$', rubric: ['选取 $u=x,\\ dv=e^{2x}\\,dx$', '正确求得 $v=\\frac{1}{2}e^{2x}$', '写出分部公式并代入上下限得 $\\frac{e^2+1}{4}$'], explanation: '$\\left[\\frac{x}{2}e^{2x}\\right]_0^1 - \\frac{1}{2}\\int_0^1 e^{2x}\\,dx = \\frac{e^2}{2} - \\frac{e^2-1}{4} = \\frac{e^2+1}{4}$.' },
-      { id: 'q-m28-2', course: 'MTH028', part: 'Part A · 判断（2分）', type: 'tf', chapter: '§3.1–3.2', prompt: 'True or False: If $A$ is $4\\times 4$ with $\\det(A)=3$, then $\\det(2A)=6$.', answer: false, explanation: 'False! $\\det(2A) = 2^4\\det(A) = 16\\times 3 = 48 \\neq 6$.' },
-      { id: 'q-m28-7', course: 'MTH028', part: 'Part C · 严苛填空（4分，错一空即 0 分）', type: 'fill', chapter: '§5.1–5.3', prompt: 'Find eigenvalues (increasing) and $\\det(A)$ for $A=\\begin{bmatrix}5&0&0\\\\2&-1&4\\\\0&0&3\\end{bmatrix}$:', blanks: [{ label: 'λ₁', answer: ['-1'] }, { label: 'λ₂', answer: ['3'] }, { label: 'λ₃', answer: ['5'] }, { label: 'det(A)', answer: ['-15'] }], explanation: 'Eigenvalues are $-1, 3, 5$; $\\det(A) = (-1)(3)(5) = -15$.' },
-      { id: 'q-m28-9', course: 'MTH028', part: 'Part D · 综合大题（全英文步骤）', type: 'long', chapter: '§5.1–5.3', prompt: 'Find eigenvalues & eigenspaces of $A=\\begin{bmatrix}4&-2\\\\1&1\\end{bmatrix}$ and determine if $A$ is diagonalizable.', rubric: ['列出 $\\det(A-\\lambda I)=\\lambda^2-5\\lambda+6=0$', '解出 $\\lambda=3,2$ 并求得特征向量 $\\begin{bmatrix}2\\\\1\\end{bmatrix}, \\begin{bmatrix}1\\\\1\\end{bmatrix}$', '英文总结：2 distinct eigenvalues $\\implies$ diagonalizable'], explanation: '$\\lambda_1=3\\Rightarrow\\begin{bmatrix}2\\\\1\\end{bmatrix}$, $\\lambda_2=2\\Rightarrow\\begin{bmatrix}1\\\\1\\end{bmatrix}$. Diagonalizable with $P=\\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}, D=\\begin{bmatrix}3&0\\\\0&2\\end{bmatrix}$.' }
-    ];
+    const QUESTIONS = [{"id": "q-m26-1", "course": "MTH026", "part": "Part A · 单选（3分）", "type": "mcq", "chapter": "Ch2", "prompt": "Evaluate: $$\\lim_{x\\to -\\infty} \\frac{\\sqrt{9x^2 - 2x}}{2x + 5}$$", "options": ["$\\frac{3}{2}$", "$-\\frac{3}{2}$", "$\\frac{9}{2}$", "DNE"], "answer": 1, "explanation": "Since $x<0$, $\\sqrt{x^2}=-x$, giving $\\frac{-\\sqrt{9-2/x}}{2+5/x}\\to -\\frac{3}{2}$."}, {"id": "q-m26-3", "course": "MTH026", "part": "Part A · 单选（3分）", "type": "mcq", "chapter": "Ch5", "prompt": "If $g(x) = \\int_{x^2}^{5} \\sin(t^3)\\,dt$, find $g'(x)$.", "options": ["$2x\\sin(x^6)$", "$-2x\\sin(x^6)$", "$-\\sin(x^6)$", "$3x^2\\cos(x^6)$"], "answer": 1, "explanation": "Swap limits: $g(x)=-\\int_5^{x^2}\\sin(t^3)\\,dt \\implies g'(x)=-2x\\sin(x^6)$."}, {"id": "q-m26-6", "course": "MTH026", "part": "Part B · 综合大题（步骤自查）", "type": "long", "chapter": "Ch5", "prompt": "Evaluate with full steps: $$\\int_0^1 x e^{2x}\\,dx$$", "rubric": ["选取 $u=x,\\ dv=e^{2x}\\,dx$", "正确求得 $v=\\frac{1}{2}e^{2x}$", "写出分部公式并代入上下限得 $\\frac{e^2+1}{4}$"], "explanation": "$\\left[\\frac{x}{2}e^{2x}\\right]_0^1 - \\frac{1}{2}\\int_0^1 e^{2x}\\,dx = \\frac{e^2}{2} - \\frac{e^2-1}{4} = \\frac{e^2+1}{4}$."}, {"id": "q-m28-2", "course": "MTH028", "part": "Part A · 判断（2分）", "type": "tf", "chapter": "§3.1–3.2", "prompt": "True or False: If $A$ is $4\\times 4$ with $\\det(A)=3$, then $\\det(2A)=6$.", "answer": false, "explanation": "False! $\\det(2A) = 2^4\\det(A) = 16\\times 3 = 48 \\neq 6$."}, {"id": "q-m28-7", "course": "MTH028", "part": "Part C · 严苛填空（4分，错一空即 0 分）", "type": "fill", "chapter": "§5.1–5.3", "prompt": "Find eigenvalues (increasing) and $\\det(A)$ for $A=\\begin{bmatrix}5&0&0\\\\2&-1&4\\\\0&0&3\\end{bmatrix}$:", "blanks": [{"label": "λ₁", "answer": ["-1"]}, {"label": "λ₂", "answer": ["3"]}, {"label": "λ₃", "answer": ["5"]}, {"label": "det(A)", "answer": ["-15"]}], "explanation": "Eigenvalues are $-1, 3, 5$; $\\det(A) = (-1)(3)(5) = -15$."}, {"id": "q-m28-9", "course": "MTH028", "part": "Part D · 综合大题（全英文步骤）", "type": "long", "chapter": "§5.1–5.3", "prompt": "Find eigenvalues & eigenspaces of $A=\\begin{bmatrix}4&-2\\\\1&1\\end{bmatrix}$ and determine if $A$ is diagonalizable.", "rubric": ["列出 $\\det(A-\\lambda I)=\\lambda^2-5\\lambda+6=0$", "解出 $\\lambda=3,2$ 并求得特征向量 $\\begin{bmatrix}2\\\\1\\end{bmatrix}, \\begin{bmatrix}1\\\\1\\end{bmatrix}$", "英文总结：2 distinct eigenvalues $\\implies$ diagonalizable"], "explanation": "$\\lambda_1=3\\Rightarrow\\begin{bmatrix}2\\\\1\\end{bmatrix}$, $\\lambda_2=2\\Rightarrow\\begin{bmatrix}1\\\\1\\end{bmatrix}$. Diagonalizable with $P=\\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}, D=\\begin{bmatrix}3&0\\\\0&2\\end{bmatrix}$."}, {"id": "q-m26-7", "course": "MTH026", "part": "Part A · 单选（3分）", "type": "mcq", "chapter": "Ch2", "prompt": "Evaluate: $$\\lim_{n\\to\\infty}\\left(\\frac{n-2}{n}\\right)^{3n}$$", "options": ["$e^{-2}$", "$e^{-6}$", "$e^{6}$", "$1$"], "answer": 1, "explanation": "Rewrite as $[(1 + \\frac{-2}{n})^{-n/2}]^{-6} \\to e^{-6}$ (LDD026 L4 Slide 9)."}, {"id": "q-m26-8", "course": "MTH026", "part": "Part A · 单选（3分）", "type": "mcq", "chapter": "Ch3", "prompt": "Let $f(x)=x^5+2x+1$. Find $(f^{-1})'(4)$.", "options": ["$\\frac{1}{7}$", "$\\frac{1}{1282}$", "$7$", "$\\frac{1}{5}$"], "answer": 0, "explanation": "Note $f(1)=4 \\implies f^{-1}(4)=1$ and $f'(x)=5x^4+2$, so $(f^{-1})'(4)=\\frac{1}{f'(1)}=\\frac{1}{7}$ (LDD026 L6 Slide 4)."}, {"id": "q-m26-9", "course": "MTH026", "part": "Part A · 单选（3分）", "type": "mcq", "chapter": "Ch4", "prompt": "Evaluate using L'Hôpital's Rule: $$\\lim_{x\\to 0}\\frac{e^{2x}-1-2x}{x^2}$$", "options": ["$0$", "$1$", "$2$", "$4$"], "answer": 2, "explanation": "Apply L'Hôpital twice ($0/0$): $\\lim_{x\\to 0}\\frac{2e^{2x}-2}{2x} = \\lim_{x\\to 0}\\frac{4e^{2x}}{2} = 2$."}, {"id": "q-m26-10", "course": "MTH026", "part": "Part A · 单选（3分）", "type": "mcq", "chapter": "Ch5", "prompt": "Find the average value of $f(x)=x\\sin(x^2)$ on $[0,\\sqrt{\\pi}]$.", "options": ["$\\frac{2}{\\sqrt{\\pi}}$", "$\\frac{1}{\\sqrt{\\pi}}$", "$\\frac{1}{2\\sqrt{\\pi}}$", "$1$"], "answer": 1, "explanation": "$\\frac{1}{\\sqrt{\\pi}}\\int_0^{\\sqrt{\\pi}} x\\sin(x^2)dx = \\frac{1}{2\\sqrt{\\pi}}[-\\cos u]_0^\\pi = \\frac{1}{\\sqrt{\\pi}}$ (LDD026 L12 Slide 4)."}, {"id": "q-m26-11", "course": "MTH026", "part": "Part B · 综合大题（步骤自查）", "type": "long", "chapter": "Ch3", "prompt": "Find $\\frac{dy}{dx}$ by implicit differentiation for $y^3 + 7y = x^3$, and find the tangent line at $(2, 1)$.", "rubric": ["两边对 $x$ 求导得 $3y^2 y' + 7y' = 3x^2$", "整理得 $y' = \\frac{3x^2}{3y^2 + 7}$", "代入 $(2,1)$ 得斜率 $m = \\frac{12}{10} = \\frac{6}{5}$ 并写出切线 $y - 1 = \\frac{6}{5}(x - 2)$"], "explanation": "Implicitly differentiate: $(3y^2+7)\\frac{dy}{dx}=3x^2 \\implies \\frac{dy}{dx}=\\frac{3x^2}{3y^2+7}$. At $(2,1)$, slope is $6/5$."}, {"id": "q-m26-12", "course": "MTH026", "part": "Part B · 综合大题（步骤自查）", "type": "long", "chapter": "Ch4", "prompt": "Find the global maximum and minimum of $f(x) = -2x^3 + 3x^2$ on $[-\\frac{1}{2}, 2]$.", "rubric": ["求导 $f'(x)=-6x^2+6x=-6x(x-1)=0$ 得驻点 $x=0, 1$", "列出全部候选临界点（含端点）：$-\\frac{1}{2}, 0, 1, 2$", "逐一代入比较：$f(-\\frac{1}{2})=1, f(0)=0, f(1)=1, f(2)=-4$，得出 Max $=1$、Min $=-4$"], "explanation": "Closed interval method (LDD026 L7 Slide 7): evaluate $f$ at endpoints and stationary points to get Global Max $= 1$ and Global Min $= -4$."}, {"id": "q-m28-8", "course": "MTH028", "part": "Part A · 单选（秩与维数）", "type": "mcq", "chapter": "Ch2", "prompt": "If $A$ is a $5\\times 7$ matrix with $\\dim\\operatorname{Nul}A = 3$, what is $\\operatorname{rank}A$?", "options": ["$2$", "$3$", "$4$", "$5$"], "answer": 2, "explanation": "By the Rank Theorem (LDD028 CH 2--2.9), $\\operatorname{rank}A + \\dim\\operatorname{Nul}A = n = 7 \\implies \\operatorname{rank}A = 7 - 3 = 4$."}, {"id": "q-m28-10", "course": "MTH028", "part": "Part A · 单选（特征值）", "type": "mcq", "chapter": "Ch5", "prompt": "If $\\lambda = 3$ is an eigenvalue of an invertible matrix $A$, what is the corresponding eigenvalue of $A^2 + 2A^{-1}$?", "options": ["$\\frac{29}{3}$", "$11$", "$\\frac{11}{3}$", "$9$"], "answer": 0, "explanation": "$A\\mathbf{x}=3\\mathbf{x} \\implies A^2\\mathbf{x}=9\\mathbf{x}$ and $A^{-1}\\mathbf{x}=\\frac{1}{3}\\mathbf{x}$, so $(A^2+2A^{-1})\\mathbf{x}=(9+\\frac{2}{3})\\mathbf{x}=\\frac{29}{3}\\mathbf{x}$."}, {"id": "q-m28-11", "course": "MTH028", "part": "Part B · 综合大题（步骤自查）", "type": "long", "chapter": "Ch2", "prompt": "Find a basis for $\\operatorname{Col}A$ and a basis for $\\operatorname{Nul}A$ if $A$ row-reduces to $\\begin{bmatrix}1&-2&2&3&-1\\\\0&0&1&2&-2\\\\0&0&0&0&0\\end{bmatrix}$.", "rubric": ["识别主元列为第 1 列与第 3 列，从原矩阵 $A$ 取第 1、3 列构成 $\\operatorname{Col}A$ 的基（$\\dim=2$）", "设自由变量 $x_2, x_4, x_5$，化为 RREF 解出 $x_1 = 2x_2 + x_4 - 3x_5,\\ x_3 = -2x_4 + 2x_5$", "写出参数向量形式得到 3 个线性无关方向向量构成 $\\operatorname{Nul}A$ 的基（验证 $2+3=5$）"], "explanation": "LDD028 CH 2--2.9 Example 5: pivot columns of original $A$ form a basis for $\\operatorname{Col}A$; free variable vectors form a basis for $\\operatorname{Nul}A$."}, {"id": "q-m28-12", "course": "MTH028", "part": "Part B · 综合大题（步骤自查）", "type": "long", "chapter": "Ch5", "prompt": "Diagonalize $A = \\begin{bmatrix}1&3&3\\\\-3&-5&-3\\\\3&3&1\\end{bmatrix}$ into $A = PDP^{-1}$ (LDD028 CH 5--5.3 Example 2).", "rubric": ["求解特征方程 $\\det(A-\\lambda I) = -(\\lambda-1)(\\lambda+2)^2 = 0$ 得 $\\lambda_1=1,\\ \\lambda_2=\\lambda_3=-2$", "求特征空间基：$\\lambda=1$ 得 $\\mathbf{v}_1=(1,-1,1)^T$；$\\lambda=-2$ 得 $\\mathbf{v}_2=(-1,1,0)^T,\\ \\mathbf{v}_3=(-1,0,1)^T$", "按相同列序构造 $P=[\\mathbf{v}_1\\ \\mathbf{v}_2\\ \\mathbf{v}_3]$ 与 $D=\\operatorname{diag}(1,-2,-2)$ 并验算 $AP=PD$"], "explanation": "Three linearly independent eigenvectors exist, so $A$ is diagonalizable with $A=PDP^{-1}$."}];
 
     /* =========================================================================
        2. STATE, STORAGE & GENTLE CHRISTMAS SNOWFALL ENGINE
@@ -3029,6 +3093,8 @@
     let scwTimerTotal = 120;
     let scwTimerMode = 'part1';
     let scwTimerRunning = false;
+    let scwTimerPhase = 'idle'; // 'idle' | 'prep10' | 'running' | 'paused'
+    let scwPrepWait = 0;
     let scwRecog = null;
     let scwIsRecording = false;
     let scwInterimText = '';
@@ -3870,17 +3936,227 @@
     }
 
     function watchDialSVG(secs, total) {
-      const r = 60, circ = 2 * Math.PI * r, pct = Math.max(0, Math.min(1, secs / Math.max(total, 1)));
+      const r = 60, circ = 2 * Math.PI * r;
+      const isPrep10 = scwTimerPhase === 'prep10';
+      const pct = isPrep10
+        ? Math.max(0, Math.min(1, scwPrepWait / 10))
+        : Math.max(0, Math.min(1, secs / Math.max(total, 1)));
       const off = circ * (1 - pct);
+      const spinCls = isPrep10 ? 'is-prep10' : (scwTimerRunning ? 'is-running' : '');
       let ticks = '';
       for (let i = 0; i < 60; i++) {
         const ang = (i * 6 - 90) * Math.PI / 180;
         const major = i % 5 === 0;
         const r1 = major ? 69 : 71, r2 = 75;
-        ticks += `<line x1="${(80+r1*Math.cos(ang)).toFixed(1)}" y1="${(80+r1*Math.sin(ang)).toFixed(1)}" x2="${(80+r2*Math.cos(ang)).toFixed(1)}" y2="${(80+r2*Math.sin(ang)).toFixed(1)}" stroke="currentColor" stroke-width="${major?1.8:1}" opacity="${major?0.45:0.18}" />`;
+        ticks += `<line x1="${(80+r1*Math.cos(ang)).toFixed(1)}" y1="${(80+r1*Math.sin(ang)).toFixed(1)}" x2="${(80+r2*Math.cos(ang)).toFixed(1)}" y2="${(80+r2*Math.sin(ang)).toFixed(1)}" stroke="currentColor" stroke-width="${major?1.8:1}" opacity="${major?0.5:0.2}" />`;
       }
-      return `<svg width="160" height="160" viewBox="0 0 160 160" class="text-slate-500 max-w-full"><defs><linearGradient id="watchArcGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#dc2626" /><stop offset="100%" stop-color="#f59e0b" /></linearGradient></defs>${ticks}<circle cx="80" cy="80" r="${r}" fill="none" stroke="currentColor" stroke-width="9" opacity="0.14" /><circle id="scwRingArc" cx="80" cy="80" r="${r}" fill="none" stroke="url(#watchArcGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" class="ring-arc" /></svg>`;
+      return `<svg width="160" height="160" viewBox="0 0 160 160" class="text-slate-500 max-w-full"><defs><linearGradient id="watchArcGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#dc2626" /><stop offset="100%" stop-color="#f59e0b" /></linearGradient><linearGradient id="watchPrepGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f59e0b" /><stop offset="100%" stop-color="#eab308" /></linearGradient></defs><g id="scwDialTicks" class="scw-ticks-group ${spinCls}">${ticks}<circle cx="80" cy="6" r="2.6" fill="${isPrep10 ? '#f59e0b' : '#dc2626'}" opacity="${(scwTimerRunning || isPrep10) ? '0.95' : '0.35'}" /></g><circle cx="80" cy="80" r="${r}" fill="none" stroke="currentColor" stroke-width="9" opacity="0.14" /><circle id="scwRingArc" cx="80" cy="80" r="${r}" fill="none" stroke="url(#${isPrep10 ? 'watchPrepGrad' : 'watchArcGrad'})" stroke-width="9" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 80 80)" style="transition: stroke-dashoffset 0.35s linear;" /></svg>`;
     }
+
+    function miniWatchDialSVG() {
+      const r = 14, circ = 2 * Math.PI * r;
+      const isPrep10 = scwTimerPhase === 'prep10';
+      const pct = isPrep10
+        ? Math.max(0, Math.min(1, scwPrepWait / 10))
+        : Math.max(0, Math.min(1, scwTimerSeconds / Math.max(scwTimerTotal, 1)));
+      const off = circ * (1 - pct);
+      const spinCls = isPrep10 ? 'is-prep10' : (scwTimerRunning ? 'is-running' : '');
+      let ticks = '';
+      for (let i = 0; i < 12; i++) {
+        const ang = (i * 30 - 90) * Math.PI / 180;
+        ticks += `<line x1="${(20+17*Math.cos(ang)).toFixed(1)}" y1="${(20+17*Math.sin(ang)).toFixed(1)}" x2="${(20+19*Math.cos(ang)).toFixed(1)}" y2="${(20+19*Math.sin(ang)).toFixed(1)}" stroke="currentColor" stroke-width="1.2" opacity="0.45" />`;
+      }
+      return `<svg width="40" height="40" viewBox="0 0 40 40" class="text-slate-500 shrink-0"><g id="scwMiniTicks" class="scw-mini-ticks ${spinCls}">${ticks}<circle cx="20" cy="2" r="1.7" fill="${isPrep10 ? '#f59e0b' : '#dc2626'}" /></g><circle cx="20" cy="20" r="${r}" fill="none" stroke="currentColor" stroke-width="3.2" opacity="0.16" /><circle id="scwMiniArc" cx="20" cy="20" r="${r}" fill="none" stroke="${isPrep10 ? '#f59e0b' : '#dc2626'}" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 20 20)" style="transition: stroke-dashoffset 0.35s linear;" /></svg>`;
+    }
+
+    function getScwModeLabel() {
+      return scwTimerMode === 'prep' ? '准备 1:00' : scwTimerMode === 'part1' ? 'P1 2:00' : 'P2 4:00';
+    }
+
+    function playSoftBeep(freq = 880, dur = 0.14) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + dur);
+        setTimeout(() => { try { ctx.close(); } catch (_) {} }, 300);
+      } catch (_) {}
+    }
+
+    function syncScwClockVisuals() {
+      const isPrep10 = scwTimerPhase === 'prep10';
+      const isActive = scwTimerRunning || isPrep10;
+      const timeStr = isPrep10
+        ? `${scwPrepWait}s`
+        : `${String(Math.floor(Math.max(0, scwTimerSeconds) / 60)).padStart(2, '0')}:${String(Math.max(0, scwTimerSeconds) % 60).padStart(2, '0')}`;
+      const subLabel = isPrep10
+        ? '⏳ 10秒等待准备'
+        : (scwTimerRunning ? `${getScwModeLabel()} · 计时中` : (scwTimerPhase === 'paused' ? `${getScwModeLabel()} · 已暂停` : `${getScwModeLabel()} · 待开始`));
+
+      const d = document.getElementById('scwTimerDisplay');
+      const dSub = document.getElementById('scwTimerSubLabel');
+      const arc = document.getElementById('scwRingArc');
+      const ticks = document.getElementById('scwDialTicks');
+      const spBtn = document.getElementById('scwStartPauseBtn');
+      if (d) {
+        d.textContent = timeStr;
+        d.className = `text-3xl font-extrabold tabular-nums leading-none ${isPrep10 ? 'text-amber-600 dark:text-amber-400' : (scwTimerSeconds <= 15 ? 'text-rose-600' : '')}`;
+      }
+      if (dSub) {
+        dSub.textContent = isPrep10 ? '即将开始' : (scwTimerRunning ? '计时中' : (scwTimerPhase === 'paused' ? '已暂停' : '含10s准备'));
+        dSub.className = `text-[10px] font-extrabold mt-1 ${isPrep10 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400'}`;
+      }
+      if (arc) {
+        const c = 2 * Math.PI * 60;
+        const pct = isPrep10 ? (scwPrepWait / 10) : (Math.max(0, scwTimerSeconds) / Math.max(scwTimerTotal, 1));
+        arc.style.strokeDashoffset = (c * (1 - Math.max(0, Math.min(1, pct)))).toFixed(1);
+        arc.setAttribute('stroke', `url(#${isPrep10 ? 'watchPrepGrad' : 'watchArcGrad'})`);
+      }
+      if (ticks) {
+        ticks.classList.toggle('is-prep10', isPrep10);
+        ticks.classList.toggle('is-running', !isPrep10 && scwTimerRunning);
+      }
+      if (spBtn) {
+        spBtn.textContent = isPrep10 ? `等待中 (${scwPrepWait}s) · 暂停` : (scwTimerRunning ? '暂停计时' : (scwTimerPhase === 'paused' ? '继续计时' : '开始计时'));
+      }
+
+      const fTime = document.getElementById('eapFloatTime');
+      const fSub = document.getElementById('eapFloatSub');
+      const fArc = document.getElementById('scwMiniArc');
+      const fTicks = document.getElementById('scwMiniTicks');
+      const fToggle = document.getElementById('eapFloatToggleBtn');
+      if (fTime) {
+        fTime.textContent = timeStr;
+        fTime.className = `text-base font-extrabold tabular-nums leading-tight ${isPrep10 ? 'text-amber-600 dark:text-amber-400' : (scwTimerSeconds <= 15 && !isPrep10 ? 'text-rose-600' : 'text-slate-900 dark:text-white')}`;
+      }
+      if (fSub) fSub.textContent = subLabel;
+      if (fArc) {
+        const c2 = 2 * Math.PI * 14;
+        const pct = isPrep10 ? (scwPrepWait / 10) : (Math.max(0, scwTimerSeconds) / Math.max(scwTimerTotal, 1));
+        fArc.style.strokeDashoffset = (c2 * (1 - Math.max(0, Math.min(1, pct)))).toFixed(1);
+        fArc.setAttribute('stroke', isPrep10 ? '#f59e0b' : '#dc2626');
+      }
+      if (fTicks) {
+        fTicks.classList.toggle('is-prep10', isPrep10);
+        fTicks.classList.toggle('is-running', !isPrep10 && scwTimerRunning);
+      }
+      if (fToggle) {
+        fToggle.textContent = isActive ? '⏸' : '▶';
+        fToggle.title = isActive ? '暂停' : '开始/继续';
+      }
+    }
+
+    function toggleScwChronometer() {
+      if (scwTimerRunning || scwTimerPhase === 'prep10') {
+        clearInterval(scwTimerInterval);
+        scwTimerRunning = false;
+        scwTimerPhase = 'paused';
+        syncScwClockVisuals();
+        return;
+      }
+      if (scwTimerPhase === 'idle' || scwTimerSeconds <= 0) {
+        scwTimerSeconds = scwTimerTotal;
+        scwPrepWait = 10;
+        scwTimerPhase = 'prep10';
+        scwTimerRunning = false;
+      } else if (scwTimerPhase === 'paused') {
+        if (scwPrepWait > 0) {
+          scwTimerPhase = 'prep10';
+          scwTimerRunning = false;
+        } else {
+          scwTimerPhase = 'running';
+          scwTimerRunning = true;
+        }
+      }
+      syncScwClockVisuals();
+      clearInterval(scwTimerInterval);
+      scwTimerInterval = setInterval(() => {
+        if (scwTimerPhase === 'prep10') {
+          scwPrepWait -= 1;
+          if (scwPrepWait <= 0) {
+            scwPrepWait = 0;
+            scwTimerPhase = 'running';
+            scwTimerRunning = true;
+            playSoftBeep(920, 0.16);
+            showToast('10秒准备结束，正式开始计时！', 'info');
+          }
+          syncScwClockVisuals();
+          return;
+        }
+        scwTimerSeconds -= 1;
+        if (scwTimerSeconds <= 0) {
+          scwTimerSeconds = 0;
+          clearInterval(scwTimerInterval);
+          scwTimerRunning = false;
+          scwTimerPhase = 'idle';
+          playSoftBeep(620, 0.28);
+          showToast('时间到！模拟考官叫停', 'warn');
+        }
+        syncScwClockVisuals();
+      }, 1000);
+    }
+
+    function resetScwChronometer() {
+      clearInterval(scwTimerInterval);
+      scwTimerRunning = false;
+      scwTimerPhase = 'idle';
+      scwPrepWait = 0;
+      scwTimerSeconds = scwTimerTotal;
+      syncScwClockVisuals();
+    }
+
+    function bindDraggableFloatingClock() {
+      const el = document.getElementById('eapFloatingClock');
+      if (!el || el.dataset.clockDragBound === '1') return;
+      el.dataset.clockDragBound = '1';
+      let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+      el.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        dragging = true;
+        el.classList.add('is-dragging');
+        const rect = el.getBoundingClientRect();
+        startX = e.clientX;
+        startY = e.clientY;
+        origLeft = rect.left;
+        origTop = rect.top;
+        el.style.left = `${origLeft}px`;
+        el.style.top = `${origTop}px`;
+        el.style.bottom = 'auto';
+        el.style.right = 'auto';
+        try { el.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      el.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const maxL = Math.max(8, window.innerWidth - el.offsetWidth - 8);
+        const maxT = Math.max(8, window.innerHeight - el.offsetHeight - 8);
+        const nextL = Math.max(8, Math.min(maxL, origLeft + (e.clientX - startX)));
+        const nextT = Math.max(8, Math.min(maxT, origTop + (e.clientY - startY)));
+        el.style.left = `${Math.round(nextL)}px`;
+        el.style.top = `${Math.round(nextT)}px`;
+      });
+
+      function endDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        el.classList.remove('is-dragging');
+        try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+        const rect = el.getBoundingClientRect();
+        state.eapClockPos = { left: Math.round(rect.left), top: Math.round(rect.top) };
+        persistState();
+      }
+      el.addEventListener('pointerup', endDrag);
+      el.addEventListener('pointercancel', endDrag);
+    }
+
 
     function evaluateScw(p1Text, p2Text, topicName, p1Prompt) {
       const t1 = (p1Text || '').trim();
@@ -4143,6 +4419,21 @@
       trackEl.addEventListener('pointercancel', finishDrag);
     }
 
+
+    let __glassSliderRO = null;
+    function observeGlassSliders() {
+      if (typeof ResizeObserver === 'undefined') return;
+      if (__glassSliderRO) { try { __glassSliderRO.disconnect(); } catch (_) {} }
+      __glassSliderRO = new ResizeObserver(() => {
+        syncAllGlassSliders(true);
+      observeGlassSliders();
+      requestAnimationFrame(() => syncAllGlassSliders(true));
+      });
+      document.querySelectorAll('.glass-slider-track').forEach(tr => {
+        try { __glassSliderRO.observe(tr); } catch (_) {}
+      });
+    }
+
     function syncAllGlassSliders(instantInPage = true) {
       const justDragged = (Date.now() - (window.__lastSliderDragAt || 0)) < 350;
 
@@ -4211,27 +4502,35 @@
       const m28RangeLabel = todayM28.length ? `${todayM28[0].code}–${todayM28[todayM28.length-1].code}（${todayM28.length} 节）` : '全卷限时演练';
 
       if (!state.completedTasks || typeof state.completedTasks !== 'object') state.completedTasks = {};
+      const todayKey = getTodayDateKey();
+      const liveAllForB3 = [...PRESET_DEADLINES, ...state.customDeadlines].map(d => computeLiveDdlItem(d, Date.now()));
+      const b3Overdue = liveAllForB3.filter(x => x.liveStatus === 'overdue').length;
+      const b3NextCore = liveAllForB3.filter(x => x.liveStatus === 'upcoming').sort((a,b) => (a.dueMs||9e15)-(b.dueMs||9e15))[0];
+      const b3Title = b3NextCore
+        ? `45m 清掉 1 项核心待办（${b3NextCore.course} · ${b3NextCore.title}）+ 30m 精选 6–8 题轻量抽测 + 15m 明日收口`
+        : '45m 清掉 1 项 Core 待办 + 30m 精选 6–8 题轻量抽测 + 15m 明日收口';
+      const b3Reason = b3NextCore
+        ? `掌控感节奏：一次只攻 1 个最紧迫节点（${b3NextCore.date} · ${b3NextCore.countdownText}${b3Overdue ? `；另抽空核实 ${b3Overdue} 项过期 To do` : ''}），做完即勾；接着只抽 6–8 道高频/错题闭卷验收，22:30 前安心收工。`
+        : '掌控感节奏：聚焦完成 1 项高价值任务 + 闭卷快测 6–8 道错题，留出 15 分钟整理明日清单，22:30 前准时停学保睡眠。';
+
       const scienceBlocks = [
         {
-          id: 'sci-b1', slot: '09:00–10:30 · 90 min', tag: 'Block 1 · 上午高认知黄金期', course: 'MTH026',
+          id: `${todayKey}:sci-b1`, slot: '09:00–10:30 · 90 min', tag: 'Block 1 · 上午高认知黄金期', course: 'MTH026',
           title: `微积分原版课本 Day ${live.sprintDay}：${m26RangeLabel}`,
-          method: '原理：超日节律 90 分钟深度块 + 主动提取（Active Recall）——精读黑板推导 → 遮住解答手推原书 Example → 随堂小测零错。',
-          actionView: 'mth026', targetSec: todayM26[0] ? todayM26[0].id : 'm26-1-1',
-          accent: 'from-blue-600 to-indigo-600', pill: 'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300'
+          reason: '原理：超日节律 90 分钟深度块 + 主动提取（Active Recall）——精读黑板推导 → 遮住解答手推原书 Example → 随堂小测零错。',
+          actionView: 'mth026', targetSec: todayM26[0] ? todayM26[0].id : '', accent: 'from-blue-600 to-indigo-600', badgeCls: 'bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300'
         },
         {
-          id: 'sci-b2', slot: '14:00–15:30 · 90 min', tag: 'Block 2 · 对齐 14:00 真实开考生物钟', course: 'MTH028',
+          id: `${todayKey}:sci-b2`, slot: '14:00–15:30 · 90 min', tag: 'Block 2 · 对齐 14:00 真实开考生物钟', course: 'MTH028',
           title: `线代原版课本 Day ${live.sprintDay}：${m28RangeLabel}`,
-          method: '原理：情境依赖记忆（Context-Dependent Memory）+ 交叉穿插（Interleaving）——在真实下午 2 点考场时段全英文规范手写定理与计算。',
-          actionView: 'mth028', targetSec: todayM28[0] ? todayM28[0].id : 'm28-1-1',
-          accent: 'from-violet-600 to-purple-600', pill: 'bg-violet-50 text-violet-700 dark:bg-violet-950/50 dark:text-violet-300'
+          reason: '原理：情境依赖记忆（Context-Dependent Memory）+ 交叉穿插（Interleaving）——在真实下午 2 点考场时段全英文规范手写定理与计算。',
+          actionView: 'mth028', targetSec: todayM28[0] ? todayM28[0].id : '', accent: 'from-violet-600 to-purple-600', badgeCls: 'bg-violet-100 text-violet-700 dark:bg-violet-950/50 dark:text-violet-300'
         },
         {
-          id: 'sci-b3', slot: '19:30–21:00 · 90 min', tag: 'Block 3 · 间隔重复 + Core 作业稳态推进', course: '综合闭环',
-          title: '45m Core 作业推进（MTH020 / IOT001TC / CCT007）+ 45m 错题闭卷抽测',
-          method: '原理：间隔重复（D+1 / D+3 / D+7）+ 防撞车拆解——每天稳步清掉 MTH020 互评（30%）、IOT001TC 作品集与过期 To do，不拖到考前撞车；22:30 前收工保 8 小时睡眠记忆巩固！',
-          actionView: 'practice', targetSec: null,
-          accent: 'from-emerald-600 to-teal-600', pill: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+          id: `${todayKey}:sci-b3`, slot: '19:30–21:00 · 90 min', tag: 'Block 3 · 动态 Core 作业 + 题库错题闭环', course: '综合闭环',
+          title: b3Title,
+          reason: b3Reason,
+          actionView: 'practice', targetSec: '', accent: 'from-emerald-600 to-teal-600', badgeCls: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
         }
       ];
 
@@ -4263,6 +4562,54 @@
               </div>
             </div>
           </section>
+          ${Date.now() < Date.parse('2026-12-01T14:10:00+08:00') ? (() => {
+            const eapTodoItems = [
+              { id: 'eap-plan-1', time: '今晚 20:30–21:15', tag: '45 min 实战热身', title: '在 EAP045 页严格计时练 2 轮完整 SCW1（10s 准备 → Part 1 2min + Part 2 4连问）', note: '练开口流利度与时间收尾，不背死稿，练完即停。' },
+              { id: 'eap-plan-2', time: '今晚 21:15–21:30', tag: '考前物品打包', title: '把学生证（Dongyu.Li · 2687728）装进明天出门包，设好明早闹钟与 11:25 出发提醒', note: '提前确认 MA309 楼层路线，消除明早找路与忘带证件的焦虑。' },
+              { id: 'eap-plan-3', time: '今晚 22:30 前入睡', tag: '锁定 8h 睡眠', title: '22:30 准时停学关屏睡觉，保证 7.5–8 小时深度睡眠', note: '充足睡眠是明天临场英语提取速度与反应力的最大杠杆，绝不熬夜。' },
+              { id: 'eap-plan-4', time: '明早 07:30–08:30', tag: '稳态起床早餐', title: '自然醒 + 优质蛋白早餐（少糖、不空腹、不过量喝咖啡）', note: '保持血糖与心率平稳，避免考前手抖或口干。' },
+              { id: 'eap-plan-5', time: '明早 09:30–10:00', tag: '20 min 开口热身', title: '大声开口读 1 组 Part 1 框架 + 10 个核心学术词块找口腔语感', note: '只做轻度唤醒，不刷陌生偏题破坏心态。' },
+              { id: 'eap-plan-6', time: '明日 11:10 → 11:40', tag: '提前 30m 候考', title: '11:10 吃轻午餐 → 11:25 出发 → 11:40 前携学生证抵达 MA309 候考', note: '12:10 正式开考（Dongyu.Li · 2687728），深呼吸微笑入场。' }
+            ];
+            const eapDone = eapTodoItems.filter(x => state.completedTasks[x.id]).length;
+            return `
+              <section class="glass-card rounded-[26px] p-5 sm:p-6 space-y-4 border-rose-200/80 dark:border-rose-900/60">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h2 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5"><span>🎙️</span><span>明日 EAP045 SCW1 考前行动清单</span></h2>
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300">已完成 ${eapDone} / ${eapTodoItems.length}</span>
+                    </div>
+                    <p class="text-xs text-slate-500">从现在到明天 12:10 开考的完整睡眠与行动排程（考完自动收起）。</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-extrabold"><span>👤 Dongyu.Li</span><span class="opacity-60">·</span><span>学号 2687728</span></span>
+                    <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-bold"><i data-lucide="alarm-clock" class="w-3.5 h-3.5"></i><span>12/01 12:10（11:40 到场）</span></span>
+                    <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 font-bold"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span>MA309 · 带学生证</span></span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  ${eapTodoItems.map(item => {
+                    const done = !!state.completedTasks[item.id];
+                    return `
+                      <div class="p-3.5 rounded-2xl border transition-all flex flex-col justify-between gap-2 ${done ? 'border-emerald-300/90 bg-emerald-50/55 dark:bg-emerald-950/25 opacity-80' : 'border-slate-200/85 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60'}">
+                        <div class="space-y-1.5">
+                          <div class="flex items-center justify-between gap-1.5">
+                            <span class="text-[11px] font-extrabold text-rose-600 dark:text-rose-400">${item.time}</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${item.tag}</span>
+                          </div>
+                          <div class="text-xs font-extrabold leading-snug ${done ? 'line-through text-slate-500' : 'text-slate-900 dark:text-white'}">${item.title}</div>
+                          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">${item.note}</p>
+                        </div>
+                        <button type="button" data-toggle-task="${item.id}" class="w-full py-1.5 rounded-full text-[11px] font-extrabold border transition-all ${done ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500 hover:text-emerald-600'}">${done ? '✓ 已完成' : '勾选完成'}</button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+            `;
+          })() : ''}
+
 
           <!-- Evidence-Based Cognitive Science Daily Mastery Protocol (Replaces old time-budget slider!) -->
           <section class="m3-card p-5 sm:p-6 space-y-4">
@@ -4856,6 +5203,20 @@
 
       return `
         <div class="space-y-5 min-w-0">
+          <!-- Floating Mini-Clock Widget (Exclusive to EAP045 Speaking Test View) -->
+          <div id="eapFloatingClock" class="eap-floating-clock rounded-2xl px-3 py-2 flex items-center gap-2 select-none" style="${state.eapClockPos ? `left:${state.eapClockPos.left}px;top:${state.eapClockPos.top}px;bottom:auto;right:auto;` : ''}" title="按住可拖拽到屏幕任意位置">
+            <span class="text-slate-400 dark:text-slate-500 text-xs leading-none pr-0.5 select-none" aria-hidden="true">⠿</span>
+            ${miniWatchDialSVG()}
+            <div class="min-w-[78px]">
+              <div id="eapFloatSub" class="text-[10px] font-extrabold text-slate-500 dark:text-slate-400 leading-tight">${scwTimerPhase==='prep10' ? '⏳ 10秒等待准备' : (scwTimerRunning ? getScwModeLabel() + ' · 计时中' : (scwTimerPhase==='paused' ? getScwModeLabel() + ' · 已暂停' : getScwModeLabel() + ' · 待开始'))}</div>
+              <div id="eapFloatTime" class="text-base font-extrabold tabular-nums leading-tight ${scwTimerPhase==='prep10'?'text-amber-600 dark:text-amber-400':(scwTimerSeconds<=15?'text-rose-600':'text-slate-900 dark:text-white')}">${scwTimerPhase==='prep10' ? (scwPrepWait + 's') : (mins + ':' + secs)}</div>
+            </div>
+            <div class="flex items-center gap-1">
+              <button id="eapFloatToggleBtn" type="button" title="${(scwTimerRunning || scwTimerPhase==='prep10') ? '暂停' : '开始/继续'}" class="w-7 h-7 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[11px] font-extrabold flex items-center justify-center shadow-sm hover:scale-105 transition-transform">${(scwTimerRunning || scwTimerPhase==='prep10') ? '⏸' : '▶'}</button>
+              <button id="eapFloatResetBtn" type="button" title="重置计时" class="w-7 h-7 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-extrabold flex items-center justify-center hover:bg-slate-300/80 transition-colors">↺</button>
+            </div>
+          </div>
+
           <section class="hero-eap hero-festive-shell rounded-[28px] p-5 sm:p-7 text-white">${SNOWFLAKE_WM_SVG}
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div class="min-w-0">
@@ -4904,7 +5265,10 @@
                   </div>
                   <div class="relative flex items-center justify-center my-1 watch-wreath-ring">
                     ${watchDialSVG(scwTimerSeconds, scwTimerTotal)}
-                    <div id="scwTimerDisplay" class="absolute text-3xl font-extrabold tabular-nums ${scwTimerSeconds<=15?'text-rose-600':''}">${mins}:${secs}</div>
+                    <div class="absolute flex flex-col items-center justify-center pointer-events-none">
+                      <div id="scwTimerDisplay" class="text-3xl font-extrabold tabular-nums leading-none ${scwTimerPhase==='prep10'?'text-amber-600 dark:text-amber-400':(scwTimerSeconds<=15?'text-rose-600':'')}">${scwTimerPhase==='prep10' ? (scwPrepWait + 's') : (mins + ':' + secs)}</div>
+                      <div id="scwTimerSubLabel" class="text-[10px] font-extrabold mt-1 ${scwTimerPhase==='prep10'?'text-amber-600 dark:text-amber-400':'text-slate-400'}">${scwTimerPhase==='prep10' ? '即将开始' : (scwTimerRunning ? '计时中' : (scwTimerPhase==='paused' ? '已暂停' : '含10s准备'))}</div>
+                    </div>
                   </div>
                   <div class="flex gap-2 w-full">
                     <button id="scwStartPauseBtn" type="button" class="flex-1 py-2.5 rounded-full text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 m-ripple">${scwTimerRunning ? '暂停计时' : '开始计时'}</button>
@@ -5223,19 +5587,87 @@
       `;
     }
 
+    function getAllPracticeQuestions() {
+      const harvested = [];
+      for (const ck of ['mth026', 'mth028']) {
+        if (!COURSES[ck]) continue;
+        const cLabel = ck.toUpperCase();
+        for (const ch of COURSES[ck].chapters) {
+          const chTag = (ch.title.match(/Ch\d+/i) || ch.id.match(/c(\d+)/i) || ['', ''])[0];
+          const chNorm = chTag.toLowerCase().startsWith('c') && !chTag.toLowerCase().startsWith('ch')
+            ? 'Ch' + chTag.slice(1)
+            : (chTag || ch.id);
+          for (const sec of ch.sections) {
+            (sec.checks || []).forEach((chk, idx) => {
+              harvested.push({
+                id: `tb-${sec.id}-${idx}`,
+                course: cLabel,
+                part: `课本 ${sec.code} · 随堂验收`,
+                type: 'mcq',
+                chapter: chNorm,
+                sectionId: sec.id,
+                prompt: `${chk.q}`,
+                options: chk.opts || [],
+                answer: chk.ans,
+                explanation: `${chk.exp || ''}（对应课本 ${cLabel} ${sec.code} ${sec.title}）`
+              });
+            });
+          }
+        }
+      }
+      return [...QUESTIONS, ...harvested];
+    }
+
+    function getPracticeSessionKey() {
+      return `${getTodayDateKey()}-${state.practiceFilter.course}-${state.practiceSetSeed || 0}-${state.practiceFilter.wrongOnly ? 'w' : (state.practiceFilter.showAllBank ? 'a' : 'd8')}`;
+    }
+
+    function ensurePracticeSession() {
+      const k = getPracticeSessionKey();
+      if (!state.practiceSession || state.practiceSession.key !== k) {
+        state.practiceSession = { key: k, results: {}, showSummary: false };
+      }
+      if (!state.practiceSession.results) state.practiceSession.results = {};
+      return state.practiceSession;
+    }
+
     function getFilteredQs() {
-      return QUESTIONS.filter(q => {
+      const bank = getAllPracticeQuestions();
+      const base = bank.filter(q => {
         if (state.practiceFilter.course !== 'ALL' && q.course !== state.practiceFilter.course) return false;
-        if (state.practiceFilter.type !== 'ALL' && q.type !== state.practiceFilter.type) return false;
         if (state.practiceFilter.wrongOnly && !state.wrongIds.includes(q.id)) return false;
         return true;
       });
+      if (state.practiceFilter.wrongOnly || state.practiceFilter.showAllBank) return base;
+      // Default: focused 8-question daily micro-sprint (wrong questions first -> deterministic daily slice)
+      const DAILY_LIMIT = 8;
+      if (base.length <= DAILY_LIMIT) return base;
+      const seedStr = `${getTodayDateKey()}-${state.practiceFilter.course}-${state.practiceSetSeed || 0}`;
+      let hash = 0;
+      for (let i = 0; i < seedStr.length; i++) hash = ((hash << 5) - hash + seedStr.charCodeAt(i)) | 0;
+      const wrongs = base.filter(q => state.wrongIds.includes(q.id));
+      const rest = base.filter(q => !state.wrongIds.includes(q.id));
+      // Deterministic Fisher-Yates shuffle on rest so every daily set is fresh & balanced
+      const arr = [...rest];
+      let s = Math.abs(hash) + 1;
+      for (let i = arr.length - 1; i > 0; i--) {
+        s = (s * 1664525 + 1013904223) % 4294967296;
+        const j = s % (i + 1);
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return [...wrongs.slice(0, 3), ...arr].slice(0, DAILY_LIMIT);
     }
 
     function renderPracticeView() {
       const list = getFilteredQs();
+      const sess = ensurePracticeSession();
       if (state.practiceIndex >= list.length) state.practiceIndex = 0;
       const q = list[state.practiceIndex];
+      const answeredCount = list.filter(item => sess.results[item.id]).length;
+      const correctCount = list.filter(item => sess.results[item.id] && sess.results[item.id].ok).length;
+      const wrongListInSet = list.filter(item => sess.results[item.id] && !sess.results[item.id].ok);
+      const todayB3Key = `${getTodayDateKey()}:sci-b3`;
+      const isB3Done = !!(state.completedTasks && state.completedTasks[todayB3Key]);
 
       return `
         <div class="space-y-5 min-w-0">
@@ -5243,18 +5675,108 @@
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
                 <div class="text-xs font-bold text-amber-300">${state.xmasMode ? "🦌 驯鹿雪夜刷题炉 · 快捷键 ← / →" : "专注刷题模式 · 快捷键 ← / →"}</div>
-                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">期末真题题型直刷</h1>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">${state.practiceFilter.showAllBank ? '全书题库浏览模式' : '⚡ 今日轻量 8 题闭卷抽测'}</h1>
+                <p class="text-xs text-white/85 mt-1">${state.practiceFilter.showAllBank ? '当前已展开全书题库，随时可切回「今日 8 题轻量组」保持轻松节奏。' : '每次只专注完成 8 道高频精选/错题（约 25–30 分钟），刷完即打卡收工。'}</p>
               </div>
               <div class="flex flex-wrap gap-2">
                 <button data-quick-course="ALL" class="px-3.5 py-1.5 rounded-full text-xs font-bold m-ripple ${state.practiceFilter.course==='ALL'?'bg-white text-slate-900':'bg-white/15 border border-white/15'}">全部</button>
-                <button data-quick-course="MTH026" class="px-3.5 py-1.5 rounded-full text-xs font-bold m-ripple ${state.practiceFilter.course==='MTH026'?'bg-white text-slate-900':'bg-white/15 border border-white/15'}">MTH026（128 题）</button>
-                <button data-quick-course="MTH028" class="px-3.5 py-1.5 rounded-full text-xs font-bold m-ripple ${state.practiceFilter.course==='MTH028'?'bg-white text-slate-900':'bg-white/15 border border-white/15'}">MTH028（151 题）</button>
+                <button data-quick-course="MTH026" class="px-3.5 py-1.5 rounded-full text-xs font-bold m-ripple ${state.practiceFilter.course==='MTH026'?'bg-white text-slate-900':'bg-white/15 border border-white/15'}">MTH026</button>
+                <button data-quick-course="MTH028" class="px-3.5 py-1.5 rounded-full text-xs font-bold m-ripple ${state.practiceFilter.course==='MTH028'?'bg-white text-slate-900':'bg-white/15 border border-white/15'}">MTH028</button>
                 <button id="pracWrongOnlyBtn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-bold m-ripple ${state.practiceFilter.wrongOnly ? 'bg-rose-500 text-white' : 'bg-white/15 border border-white/15'}">仅看错题 (${state.wrongIds.length})</button>
+                ${!state.practiceFilter.wrongOnly ? `<button id="refreshDaily8Btn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950 m-ripple">🔄 换一组 8 题</button>` : ''}
+                <button id="toggleFullBankBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 border border-white/20 text-white/90 m-ripple">${state.practiceFilter.showAllBank ? '切回今日 8 题' : '浏览全库'}</button>
               </div>
             </div>
           </section>
+          ${(() => {
+            const nowMs = Date.now();
+            const liveItems = [...PRESET_DEADLINES, ...state.customDeadlines].map(d => computeLiveDdlItem(d, nowMs));
+            const urgentCore = liveItems.filter(d => d.liveStatus === 'overdue' || d.liveStatus === 'upcoming').sort((a,b) => (a.dueMs||9e15)-(b.dueMs||9e15)).slice(0, 4);
+            if (!urgentCore.length) return '';
+            return `
+              <div class="glass-card rounded-2xl p-4 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-xs font-extrabold text-slate-800 dark:text-slate-100">📋 Block 3 同步推进 · 当前最紧迫 Core 待办（点击直接打卡）</div>
+                  <button type="button" data-nav-go="dashboard" class="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline">查看全部 29 项 DDL →</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${urgentCore.map(d => `
+                    <div class="p-2.5 rounded-xl border ${d.liveStatus==='overdue' ? 'border-rose-300/90 bg-rose-50/60 dark:bg-rose-950/25' : 'border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60'} flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(d.course)} · ${escapeHtml(d.title)}</div>
+                        <div class="text-[10px] font-semibold ${d.liveStatus==='overdue' ? 'text-rose-600' : 'text-slate-500'}">${escapeHtml(d.date)} · ${d.countdownText}</div>
+                      </div>
+                      <button type="button" data-toggle-ddl="${escapeHtml(d.id)}" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-emerald-500 hover:text-emerald-600 shrink-0">打卡</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          })()}
 
-          ${!q ? `
+          ${sess.showSummary ? `
+            <div class="m3-card p-6 sm:p-8 space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+                <div class="space-y-1">
+                  <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold ${wrongListInSet.length === 0 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-200'}">
+                    <span>${wrongListInSet.length === 0 ? '🏆 本组全对零失误' : '📊 本组轻量抽测结算报告'}</span>
+                  </div>
+                  <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">本组完成 ${answeredCount} / ${list.length} 题 · 正确率 ${list.length ? Math.round((correctCount / list.length) * 100) : 0}%</h2>
+                  <p class="text-xs text-slate-500">${isB3Done ? '✅ 已自动记为今日 Block 3 完成，总控页动态槲寄生红果已点亮！' : '点击右侧按钮可一键记为今日 Block 3 任务完成。'}</p>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                  <button id="markB3CompleteFromPracBtn" type="button" class="px-4 py-2 rounded-full text-xs font-extrabold ${isB3Done ? 'bg-emerald-600 text-white' : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'} m-ripple">${isB3Done ? '✓ 今日 Block 3 已打卡' : '✓ 记为今日 Block 3 完成'}</button>
+                  <button type="button" data-nav-go="dashboard" class="px-4 py-2 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700 m-ripple">🏠 返回总控</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3">
+                <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-900/50 text-center">
+                  <div class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums">${correctCount}</div>
+                  <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mt-0.5">答对题数</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/25 border border-rose-200/80 dark:border-rose-900/50 text-center">
+                  <div class="text-2xl font-extrabold text-rose-600 dark:text-rose-300 tabular-nums">${wrongListInSet.length}</div>
+                  <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mt-0.5">本组错题</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 text-center">
+                  <div class="text-2xl font-extrabold text-slate-800 dark:text-white tabular-nums">${Math.max(0, list.length - answeredCount)}</div>
+                  <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mt-0.5">未作答</div>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">🔍 本组错题总览与逐题复盘（${wrongListInSet.length} 题）</h3>
+                ${wrongListInSet.length ? `
+                  <div class="space-y-3">
+                    ${wrongListInSet.map((wq, i) => `
+                      <div class="p-4 rounded-2xl bg-rose-50/45 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-900/50 space-y-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-rose-600 text-white">错题 ${i + 1}</span>
+                          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">${escapeHtml(wq.course)} · ${escapeHtml(wq.part)}</span>
+                        </div>
+                        <div class="text-sm font-bold text-slate-900 dark:text-white leading-relaxed">${wq.prompt}</div>
+                        ${wq.type === 'mcq' && wq.options ? `<div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">正确答案：${String.fromCharCode(65 + wq.answer)}. ${wq.options[wq.answer]}</div>` : ''}
+                        <div class="text-xs text-slate-600 dark:text-slate-300 bg-white/85 dark:bg-slate-900/80 rounded-xl p-3 border border-slate-200/70 dark:border-slate-800 leading-relaxed"><strong>解析回顾：</strong>${wq.explanation || ''}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : `
+                  <div class="p-5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/50 text-center text-sm font-bold text-emerald-800 dark:text-emerald-200">
+                    🎉 太稳了！本组没有错题，可以直接收工休息或换一组新 8 题。
+                  </div>
+                `}
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200/80 dark:border-slate-800">
+                <button id="backToPracQsBtn" type="button" class="px-4 py-2 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700 m-ripple">← 返回题目查看</button>
+                <div class="flex flex-wrap gap-2">
+                  ${wrongListInSet.length ? `<button id="retryWrongFromSummaryBtn" type="button" class="px-4 py-2 rounded-full text-xs font-extrabold bg-rose-600 text-white m-ripple">🔄 仅重刷错题本</button>` : ''}
+                  <button id="startNew8FromSummaryBtn" type="button" class="px-5 py-2 rounded-full text-xs font-extrabold bg-slate-900 dark:bg-white text-white dark:text-slate-900 m-ripple">🎲 再来一组新 8 题</button>
+                </div>
+              </div>
+            </div>
+          ` : !q ? `
             <div class="m3-card p-10 text-center space-y-3">
               <div class="text-sm font-bold">当前筛选下暂无题目</div>
               <button id="resetPracFilterBtn" type="button" class="px-5 py-2 rounded-full text-xs font-bold bg-blue-600 text-white m-ripple">重置筛选</button>
@@ -5305,9 +5827,15 @@
 
               <div id="pracFeedbackBox" class="hidden p-4 rounded-2xl border text-sm leading-relaxed overflow-x-auto"></div>
 
-              <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
                 <button id="pracPrevBtn" type="button" class="px-4 py-2 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700 m-ripple">← 上一题</button>
-                <button id="pracNextBtn" type="button" class="px-5 py-2 rounded-full text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 m-ripple">下一题 →</button>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-bold text-slate-500">本组进度 ${answeredCount}/${list.length}</span>
+                  ${answeredCount > 0 ? `<button id="openPracSummaryBtn" type="button" class="px-3.5 py-2 rounded-full text-xs font-bold border border-emerald-300 text-emerald-700 dark:text-emerald-300 m-ripple">📊 结算复盘</button>` : ''}
+                  ${state.practiceIndex === list.length - 1
+                    ? `<button id="finishPracSetBtn" type="button" class="px-5 py-2 rounded-full text-xs font-extrabold bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md m-ripple">完成本组 · 查看错题结算 🏆</button>`
+                    : `<button id="pracNextBtn" type="button" class="px-5 py-2 rounded-full text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 m-ripple">下一题 →</button>`}
+                </div>
               </div>
             </div>
           `}
@@ -5737,7 +6265,40 @@
         }
         renderApp();
       }));
-            document.querySelectorAll('[data-open-courseware]').forEach(btn => btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-del-file]').forEach(btn => btn.addEventListener('click', async () => {
+        const fid = btn.dataset.delFile;
+        await delFile(fid);
+        libraryFiles = await getAllFiles();
+        showToast('已删除该本地上传文件', 'info');
+        renderApp();
+      }));
+      const ref8Btn = document.getElementById('refreshDaily8Btn');
+      if (ref8Btn) ref8Btn.addEventListener('click', () => {
+        state.practiceSetSeed = (state.practiceSetSeed || 0) + 1;
+        state.practiceIndex = 0;
+        state.practiceFilter.showAllBank = false;
+        persistState();
+        showToast('已为你换好全新一组 8 题！', 'info');
+        renderApp();
+      });
+      const fullBankBtn = document.getElementById('toggleFullBankBtn');
+      if (fullBankBtn) fullBankBtn.addEventListener('click', () => {
+        state.practiceFilter.showAllBank = !state.practiceFilter.showAllBank;
+        state.practiceIndex = 0;
+        persistState();
+        renderApp();
+      });
+      const randPracBtn = document.getElementById('randomPracticeBtn');
+      if (randPracBtn) randPracBtn.addEventListener('click', () => {
+        const list = getFilteredQs();
+        if (list.length > 1) {
+          let nxt = Math.floor(Math.random() * list.length);
+          if (nxt === state.practiceIndex) nxt = (nxt + 1) % list.length;
+          state.practiceIndex = nxt;
+          renderApp();
+        }
+      });
+      document.querySelectorAll('[data-open-courseware]').forEach(btn => btn.addEventListener('click', () => {
         openBuiltInCoursewareModal(btn.dataset.openCourseware, 'reader');
       }));
       document.querySelectorAll('[data-toggle-ddl]').forEach(btn => btn.addEventListener('click', () => {
@@ -5882,22 +6443,12 @@
       });
 
       const spBtn = document.getElementById('scwStartPauseBtn'), rsBtn = document.getElementById('scwResetBtn');
-      if (spBtn) spBtn.addEventListener('click', () => {
-        if (scwTimerRunning) { clearInterval(scwTimerInterval); scwTimerRunning = false; spBtn.textContent = '继续计时'; }
-        else {
-          if (scwTimerSeconds <= 0) scwTimerSeconds = scwTimerTotal;
-          scwTimerRunning = true; spBtn.textContent = '暂停计时';
-          clearInterval(scwTimerInterval);
-          scwTimerInterval = setInterval(() => {
-            scwTimerSeconds -= 1;
-            const d = document.getElementById('scwTimerDisplay'), arc = document.getElementById('scwRingArc');
-            if (d) d.textContent = `${String(Math.floor(Math.max(0,scwTimerSeconds)/60)).padStart(2,'0')}:${String(Math.max(0,scwTimerSeconds)%60).padStart(2,'0')}`;
-            if (arc) { const c = 2*Math.PI*60; arc.style.strokeDashoffset = (c*(1-Math.max(0,scwTimerSeconds)/scwTimerTotal)).toFixed(1); }
-            if (scwTimerSeconds <= 0) { clearInterval(scwTimerInterval); scwTimerRunning = false; showToast('时间到！模拟考官叫停', 'warn'); spBtn.textContent = '重新开始'; }
-          }, 1000);
-        }
-      });
-      if (rsBtn) rsBtn.addEventListener('click', () => { clearInterval(scwTimerInterval); scwTimerRunning = false; scwTimerSeconds = scwTimerTotal; renderApp(); });
+      if (spBtn) spBtn.addEventListener('click', toggleScwChronometer);
+      if (rsBtn) rsBtn.addEventListener('click', resetScwChronometer);
+      const flToggle = document.getElementById('eapFloatToggleBtn'), flReset = document.getElementById('eapFloatResetBtn');
+      if (flToggle) flToggle.addEventListener('click', toggleScwChronometer);
+      if (flReset) flReset.addEventListener('click', resetScwChronometer);
+      bindDraggableFloatingClock();
 
       const vBtnP1 = document.getElementById('scwVoiceP1Btn'), vBtnP2 = document.getElementById('scwVoiceP2Btn'), vLang = document.getElementById('scwVoiceLangSel'), spkBtn = document.getElementById('scwSpeakPromptBtn');
       if (vBtnP1) vBtnP1.addEventListener('click', () => {
@@ -6007,6 +6558,9 @@
           if (ok) { state.wrongIds = state.wrongIds.filter(x => x !== curQ.id); spawnXmasSparkles(window.innerWidth * 0.5, window.innerHeight * 0.45); }
           else if (!state.wrongIds.includes(curQ.id)) state.wrongIds.push(curQ.id);
           persistState();
+          const sess = ensurePracticeSession();
+          sess.results[curQ.id] = { ok: !!ok, at: Date.now() };
+          persistState();
           const bx = document.getElementById('pracFeedbackBox');
           if (bx) { bx.className = `p-4 rounded-2xl border text-sm leading-relaxed overflow-x-auto ${ok?'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900':'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900'}`; bx.innerHTML = `<div class="font-bold mb-1">${head}</div><div>${curQ.explanation}</div>`; bx.classList.remove('hidden'); renderMath(bx); }
         };
@@ -6020,11 +6574,60 @@
         });
         const rl = document.getElementById('revealLongSolBtn'), mw = document.getElementById('markLongWrongBtn');
         if (rl) rl.addEventListener('click', () => fb(true, '标准步骤解析：'));
-        if (mw) mw.addEventListener('click', () => { if (!state.wrongIds.includes(curQ.id)) state.wrongIds.push(curQ.id); persistState(); showToast('已加入错题本', 'warn'); renderApp(); });
+        if (mw) mw.addEventListener('click', () => { const sess = ensurePracticeSession(); sess.results[curQ.id] = { ok: false, at: Date.now() }; if (!state.wrongIds.includes(curQ.id)) state.wrongIds.push(curQ.id); persistState(); showToast('已加入错题本', 'warn'); renderApp(); });
         const pb = document.getElementById('pracPrevBtn'), nb = document.getElementById('pracNextBtn');
         if (pb) pb.addEventListener('click', () => { state.practiceIndex = (state.practiceIndex - 1 + list.length) % list.length; renderApp(); });
         if (nb) nb.addEventListener('click', () => { state.practiceIndex = (state.practiceIndex + 1) % list.length; renderApp(); });
+        const finishBtn = document.getElementById('finishPracSetBtn'), openSumBtn = document.getElementById('openPracSummaryBtn');
+        const openSummary = (autoCompleteB3) => {
+          const sess = ensurePracticeSession();
+          sess.showSummary = true;
+          if (autoCompleteB3) {
+            if (!state.completedTasks) state.completedTasks = {};
+            state.completedTasks[`${getTodayDateKey()}:sci-b3`] = true;
+            showToast('🎉 本组抽测完成！已自动点亮今日 Block 3 打卡与槲寄生红果', 'success');
+          }
+          persistState();
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        if (finishBtn) finishBtn.addEventListener('click', () => openSummary(true));
+        if (openSumBtn) openSumBtn.addEventListener('click', () => openSummary(false));
       }
+      const markB3Btn = document.getElementById('markB3CompleteFromPracBtn');
+      if (markB3Btn) markB3Btn.addEventListener('click', () => {
+        if (!state.completedTasks) state.completedTasks = {};
+        const k = `${getTodayDateKey()}:sci-b3`;
+        state.completedTasks[k] = !state.completedTasks[k];
+        persistState();
+        showToast(state.completedTasks[k] ? '✅ 已记为今日 Block 3 完成！' : '已取消今日 Block 3 打卡', 'info');
+        renderApp();
+      });
+      const backQsBtn = document.getElementById('backToPracQsBtn');
+      if (backQsBtn) backQsBtn.addEventListener('click', () => {
+        ensurePracticeSession().showSummary = false;
+        persistState();
+        renderApp();
+      });
+      const retryWBtn = document.getElementById('retryWrongFromSummaryBtn');
+      if (retryWBtn) retryWBtn.addEventListener('click', () => {
+        ensurePracticeSession().showSummary = false;
+        state.practiceFilter.wrongOnly = true;
+        state.practiceIndex = 0;
+        persistState();
+        renderApp();
+      });
+      const new8Btn = document.getElementById('startNew8FromSummaryBtn');
+      if (new8Btn) new8Btn.addEventListener('click', () => {
+        state.practiceSetSeed = (state.practiceSetSeed || 0) + 1;
+        state.practiceFilter.wrongOnly = false;
+        state.practiceFilter.showAllBank = false;
+        state.practiceIndex = 0;
+        state.practiceSession = null;
+        persistState();
+        showToast('已换好全新一组 8 题！', 'info');
+        renderApp();
+      });
 
       // Library
       const lc = document.getElementById('libUploadCourse'), lch = document.getElementById('libUploadChapter'), lfi = document.getElementById('libFileInput'), lsi = document.getElementById('libSearchInput'), lfc = document.getElementById('libFilterCourse');
@@ -6140,7 +6743,12 @@
       window.__liveDdlRefreshInterval = setInterval(() => {
         try {
           updateDynamicIsland();
-          if (state && state.view === 'dashboard') renderApp();
+          const daysToXmas = Math.max(0, Math.ceil((new Date('2026-12-25T00:00:00+08:00').getTime() - Date.now()) / 86400000));
+          const xLbl = document.getElementById('xmasDaysLabel');
+          if (xLbl) xLbl.textContent = daysToXmas > 0 ? `Winter Atelier · 距圣诞 ${daysToXmas} 天` : 'Merry Christmas · 圣诞快乐';
+          const ae = document.activeElement;
+          const isTyping = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT');
+          if (state && (state.view === 'dashboard' || state.view === 'practice') && !isTyping) renderApp();
         } catch (_) {}
       }, 60000);
     }
@@ -6152,6 +6760,11 @@
       initSnow();
       renderApp();
       syncAllGlassSliders(true);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => syncAllGlassSliders(true));
+      }
+      setTimeout(() => syncAllGlassSliders(true), 120);
+      setTimeout(() => syncAllGlassSliders(true), 350);
     });
   </script>
 </body>
