@@ -1294,10 +1294,16 @@
     #fgModalBody .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
     #fgTermsResults summary::-webkit-details-marker, #fgEapResults summary::-webkit-details-marker { color: #2563eb; }
 
+    .section-courseware-card,
     .courseware-reading {
       font-family: system-ui, "PingFang SC", "Noto Sans CJK SC", sans-serif;
       line-height: 1.65;
       overflow-wrap: anywhere;
+    }
+
+    .section-courseware-actions > :is(a, button) {
+      font-size: 0.875rem;
+      line-height: 1.4;
     }
 
     .courseware-reading .leading-relaxed {
@@ -7184,14 +7190,14 @@
 
             <!-- 6. Secondary PPT Drawer -->
             <details open class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 overflow-hidden">
-              <summary class="cursor-pointer px-4 py-3 text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between select-none">
+              <summary class="cursor-pointer px-4 py-3 text-base font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between gap-2 flex-wrap select-none">
                 <span>🔍 本节课件与原版教材（相关 ${boundFiles.length} 份）</span>
-                <span class="text-[11px] opacity-70">点击收起或展开</span>
+                <span class="text-sm opacity-80">点击收起或展开</span>
               </summary>
               <div class="px-4 pb-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs text-slate-500">有页码的按钮可直接定位。其余相关资料可打开原件。</span>
-                  <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-600 text-white m-ripple">
+                  <span class="text-sm text-slate-600 dark:text-slate-300">有页码的按钮可直接定位。其余相关资料可打开原件。</span>
+                  <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-bold bg-blue-600 text-white m-ripple">
                     <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                     <span>上传补充 PDF/PPT</span>
                     <input type="file" data-chapter-upload="${courseKey}:${sec.id}" multiple accept=".pdf,.pptx,.ppt,.png,.jpg,.jpeg,.md,.txt" class="hidden" />
@@ -7202,27 +7208,27 @@
                     ${boundFiles.map(f => {
                       const guide = buildDynamic4PartGuide(f,sectionSourcePoint(f,sec) ? sec : undefined);
                       return `
-                        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 space-y-2 min-w-0">
-                          <div class="flex items-start justify-between gap-2">
-                            <div class="min-w-0 space-y-1">
+                        <div class="section-courseware-card p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 space-y-2 min-w-0">
+                          <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                            <div class="min-w-0 flex-1 basis-52 space-y-1">
                               <div class="flex flex-wrap items-center gap-1.5">
-                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${f.matchScore >= 90 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' : f.kind === 'textbook' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200' : 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300'}">${escapeHtml(f.matchReason || '自动匹配')}</span>
-                                ${f.sourceFolder ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(f.sourceFolder)}</span>` : ''}
+                                <span class="text-sm font-extrabold px-2 py-0.5 rounded-full ${f.matchScore >= 90 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' : f.kind === 'textbook' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200' : 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300'}">${escapeHtml(f.matchReason || '自动匹配')}</span>
+                                ${f.sourceFolder ? `<span class="text-sm font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(f.sourceFolder)}</span>` : ''}
                               </div>
-                              <div class="text-xs font-extrabold text-slate-900 dark:text-white leading-snug break-words">${escapeHtml(f.name)}</div>
-                              <div class="text-[11px] text-slate-500">${escapeHtml(f.sizeLabel || (f.size ? formatBytes(f.size) : ''))}</div>
+                              <div class="text-lg font-bold text-slate-900 dark:text-white leading-snug break-words">${escapeHtml(f.name)}</div>
+                              <div class="text-sm text-slate-600 dark:text-slate-300">${escapeHtml(f.sizeLabel || (f.size ? formatBytes(f.size) : ''))}</div>
                             </div>
-                            <div class="flex max-w-[50%] flex-wrap items-center justify-end gap-1.5">
+                            <div class="section-courseware-actions flex min-w-0 max-w-full flex-col items-start sm:items-end gap-1.5">
                               ${sectionResourceLink(f,sec)}
                               ${!f.isUserUpload ? `<button type="button" data-open-courseware-prof="${escapeHtml(f.id)}" class="${sourceOutlinePill}">🎓 教授级精讲解析</button>` : ''}
                             </div>
                           </div>
-                          ${guide && guide.p2 ? `<div class="text-[11px] text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-950/60 rounded-lg px-2.5 py-1.5 leading-relaxed"><strong class="text-slate-800 dark:text-slate-100">速通要点：</strong>${escapeHtml(guide.p2)}</div>` : ''}
+                          ${guide && guide.p2 ? `<div class="text-base font-medium text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-950/60 rounded-lg px-2.5 py-1.5 leading-relaxed"><strong class="text-slate-800 dark:text-slate-100">速通要点：</strong>${escapeHtml(guide.p2)}</div>` : ''}
                         </div>
                       `;
                     }).join('')}
                   </div>
-                ` : `<p class="text-xs text-slate-500">可在下方打开本课程的完整资料列表。</p>`}
+                ` : `<p class="text-sm text-slate-600 dark:text-slate-300">可在下方打开本课程的完整资料列表。</p>`}
                 <details id="allCourseResources" class="rounded-xl border p-3">
                   <summary class="cursor-pointer text-sm font-bold">查看本课程全部资料（${allCourseFiles.length} 份）</summary>
                   <ul class="mt-2 grid grid-cols-1 gap-2 md:grid-cols-2">
