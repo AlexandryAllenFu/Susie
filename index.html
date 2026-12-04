@@ -1293,6 +1293,31 @@
     }
     #fgModalBody .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
     #fgTermsResults summary::-webkit-details-marker, #fgEapResults summary::-webkit-details-marker { color: #2563eb; }
+
+    .courseware-reading {
+      font-family: system-ui, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+
+    .courseware-reading .leading-relaxed {
+      line-height: 1.65;
+    }
+
+    .courseware-reading .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-block: 0.2em;
+    }
+
+    #previewModal:has(.courseware-reading) #previewTitle {
+      font-size: 1.125rem;
+      line-height: 1.4;
+    }
+
+    #previewModal:has(.courseware-reading) #previewMeta {
+      font-size: 0.875rem;
+    }
   </style>
 </head>
 <body data-page="dashboard" class="xmas text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen transition-colors duration-300">
@@ -8235,7 +8260,7 @@
       const guide = buildDynamic4PartGuide(f);
       const autoSecs = autoRetrieveSectionsForFile(f);
 
-      bodyEl.className = 'flex-1 overflow-auto p-4 sm:p-5 bg-slate-50 dark:bg-slate-950 min-h-[360px]';
+      bodyEl.className = 'flex-1 overflow-auto p-4 sm:p-5 bg-slate-50 dark:bg-slate-950 min-h-0 courseware-reading';
 
       const tabBarHtml = `
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200/80 dark:border-slate-800">
@@ -8267,23 +8292,23 @@
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 mr-1.5">${escapeHtml(s.code)}</span>
-                      <span class="text-sm font-extrabold text-slate-900 dark:text-white">${escapeHtml(s.title)}</span>
-                      <span class="text-xs text-slate-500 ml-1.5">${bookSectionEntry(f.course,s)}</span>
+                      <span class="text-lg font-bold text-slate-900 dark:text-white">${escapeHtml(s.title)}</span>
+                      <span class="text-sm text-slate-600 dark:text-slate-300 ml-1.5">${bookSectionEntry(f.course,s)}</span>
                     </div>
-                    <button type="button" data-modal-jump="${f.course}:${s.id}" class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900">全屏精读本节 →</button>
+                    <button type="button" data-modal-jump="${f.course}:${s.id}" class="px-3 py-1 rounded-full text-sm font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900">全屏精读本节 →</button>
                   </div>
-                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${formatLectureText(s.opening || '')}</p>
+                  <p class="text-base font-medium text-slate-700 dark:text-slate-300 leading-relaxed">${formatLectureText(s.opening || '')}</p>
                   ${(s.modules || []).slice(0, 2).map(m => `
                     <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 space-y-1">
-                      <div class="text-xs font-extrabold text-slate-800 dark:text-slate-100">${escapeHtml(m.heading)}</div>
-                      <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">${formatLectureText(m.body)}</div>
+                      <div class="text-base font-bold text-slate-800 dark:text-slate-100">${escapeHtml(m.heading)}</div>
+                      <div class="text-base font-medium text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">${formatLectureText(m.body)}</div>
                     </div>
                   `).join('')}
                   ${(s.examples || []).slice(0, 1).map(ex => `
                     <div class="p-3 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/50 space-y-1.5">
-                      <div class="text-xs font-extrabold text-emerald-800 dark:text-emerald-300">📌 ${escapeHtml(ex.source || '原书例题')}</div>
-                      <div class="text-xs font-semibold text-slate-800 dark:text-slate-100">${formatLectureText(ex.q || '')}</div>
-                      <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">${formatLectureText(ex.sol || '')}</div>
+                      <div class="text-base font-bold text-emerald-800 dark:text-emerald-300">📌 ${escapeHtml(ex.source || '原书例题')}</div>
+                      <div class="text-base font-semibold text-slate-800 dark:text-slate-100">${formatLectureText(ex.q || '')}</div>
+                      <div class="text-base font-medium text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">${formatLectureText(ex.sol || '')}</div>
                     </div>
                   `).join('')}
                 </div>
@@ -8300,23 +8325,23 @@
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-amber-400 text-slate-950">🎓 PROFESSOR'S 15-MIN MASTERCLASS</span>
                 <span class="text-[11px] font-semibold text-amber-200/90">一讲一解 · 考前极速吃透本份课件</span>
               </div>
-              <div class="text-xs sm:text-sm font-bold leading-relaxed text-amber-50">${escapeHtml(f.professorGuide.coreThesis)}</div>
+              <div class="text-base font-bold leading-relaxed text-amber-50">${escapeHtml(f.professorGuide.coreThesis)}</div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
                 <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
-                  <div class="text-[11px] font-extrabold text-amber-300">📐 必背公式、定理与前提条件</div>
-                  <ul class="space-y-1 text-xs text-slate-100 leading-relaxed">${(f.professorGuide.formulas || []).map(x => `<li>• ${referenceProse(x)}</li>`).join('')}</ul>
+                  <div class="text-base font-bold text-amber-300">📐 必背公式、定理与前提条件</div>
+                  <ul class="space-y-1 text-base text-slate-100 leading-relaxed">${(f.professorGuide.formulas || []).map(x => `<li>• ${referenceProse(x)}</li>`).join('')}</ul>
                 </div>
                 <div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
-                  <div class="text-[11px] font-extrabold text-emerald-300">🧠 教授级核心推导 & 例题拆解</div>
-                  <ul class="space-y-1 text-xs text-slate-100 leading-relaxed">${(f.professorGuide.derivations || []).map(x => `<li>• ${referenceProse(x)}</li>`).join('')}</ul>
+                  <div class="text-base font-bold text-emerald-300">🧠 教授级核心推导 & 例题拆解</div>
+                  <ul class="space-y-1 text-base text-slate-100 leading-relaxed">${(f.professorGuide.derivations || []).map(x => `<li>• ${referenceProse(x)}</li>`).join('')}</ul>
                 </div>
                 <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-400/25 space-y-1.5">
-                  <div class="text-[11px] font-extrabold text-rose-300">⚠️ 阅卷教授高频扣分雷区</div>
-                  <ul class="space-y-1 text-xs text-rose-100 leading-relaxed">${(f.professorGuide.traps || []).map(x => `<li>• ${referenceProse(x)}</li>`).join('')}</ul>
+                  <div class="text-base font-bold text-rose-300">⚠️ 阅卷教授高频扣分雷区</div>
+                  <ul class="space-y-1 text-base text-rose-100 leading-relaxed">${(f.professorGuide.traps || []).map(x => `<li>• ${referenceProse(x)}</li>`).join('')}</ul>
                 </div>
                 <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/25 space-y-1.5">
-                  <div class="text-[11px] font-extrabold text-amber-300">⚡ 15 分钟极速通关路线</div>
-                  <div class="text-xs text-amber-100 leading-relaxed">${escapeHtml(f.professorGuide.sprint15m || '')}</div>
+                  <div class="text-base font-bold text-amber-300">⚡ 15 分钟极速通关路线</div>
+                  <div class="text-base text-amber-100 leading-relaxed">${escapeHtml(f.professorGuide.sprint15m || '')}</div>
                 </div>
               </div>
             </div>
@@ -8324,8 +8349,8 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             ${partCards.map(([t, c, cls]) => `
               <div class="p-3.5 rounded-2xl border ${cls} space-y-1">
-                <div class="text-xs font-extrabold text-slate-800 dark:text-slate-100">${t}</div>
-                <div class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${formatLectureText(c || '')}</div>
+                <div class="text-base font-bold text-slate-800 dark:text-slate-100">${t}</div>
+                <div class="text-base font-medium text-slate-700 dark:text-slate-300 leading-relaxed">${formatLectureText(c || '')}</div>
               </div>
             `).join('')}
           </div>
