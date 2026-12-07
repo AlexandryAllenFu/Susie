@@ -10930,15 +10930,20 @@
       return (state && state.clockTimezone) || 'Asia/Shanghai';
     }
 
+    const __horoFmtCache = new Map();
     function getZonedTimeParts(date, tz) {
       try {
-        const fmt = new Intl.DateTimeFormat('en-GB', {
-          timeZone: tz,
-          year: 'numeric', month: '2-digit', day: '2-digit',
-          weekday: 'short',
-          hour: '2-digit', minute: '2-digit', second: '2-digit',
-          hour12: false
-        });
+        let fmt = __horoFmtCache.get(tz);
+        if (!fmt) {
+          fmt = new Intl.DateTimeFormat('en-GB', {
+            timeZone: tz,
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            weekday: 'short',
+            hour: '2-digit', minute: '2-digit', second: '2-digit',
+            hour12: false
+          });
+          __horoFmtCache.set(tz, fmt);
+        }
         const parts = {};
         fmt.formatToParts(date).forEach(p => { parts[p.type] = p.value; });
         const h = parseInt(parts.hour, 10) % 24;
@@ -11207,15 +11212,24 @@
     }
 
     let __horologyRafId = null;
+    let __horoScrollPause = false;
+    let __horoScrollTimer = null;
+    if (!window.__horoScrollBound) {
+      window.__horoScrollBound = true;
+      window.addEventListener('scroll', () => {
+        if (window.innerWidth >= 1024) return;
+        __horoScrollPause = true;
+        clearTimeout(__horoScrollTimer);
+        __horoScrollTimer = setTimeout(() => { __horoScrollPause = false; }, 120);
+      }, { passive: true });
+    }
     function startHorologyLoop() {
       if (__horologyRafId) cancelAnimationFrame(__horologyRafId);
-      let __lastHoroTs = 0;
-      const tick = (rafTs) => {
-        if (document.hidden) { __horologyRafId = requestAnimationFrame(tick); return; }
-        const loupeOpen = !document.getElementById('horologyLoupeModal')?.classList.contains('hidden');
-        const stepMs = loupeOpen ? 50 : 120;
-        if (rafTs && (rafTs - __lastHoroTs) < stepMs) { __horologyRafId = requestAnimationFrame(tick); return; }
-        __lastHoroTs = rafTs || performance.now();
+      const tick = () => {
+        if (document.hidden || (__horoScrollPause && window.innerWidth < 1024)) {
+          __horologyRafId = requestAnimationFrame(tick);
+          return;
+        }
         const now = new Date();
         const tz = getHorologyTz();
         const p = getZonedTimeParts(now, tz);
@@ -11227,9 +11241,12 @@
         const mainEl = document.getElementById('horologyMainClock');
         const msEl = document.getElementById('horologyMsPart');
         const dateEl = document.getElementById('horologyDateLine');
-        if (mainEl) mainEl.textContent = `${hh}:${mm}:${ss}`;
-        if (msEl) msEl.textContent = `.${mmm}`;
-        if (dateEl) dateEl.textContent = `${p.year}年${p.month}月${p.day}日 ${p.weekdayZh} · ${HOROLOGY_TZ_LABELS[tz] || tz}`;
+        const timeStr = `${hh}:${mm}:${ss}`;
+        const msStr = `.${mmm}`;
+        const dateStr = `${p.year}年${p.month}月${p.day}日 ${p.weekdayZh} · ${HOROLOGY_TZ_LABELS[tz] || tz}`;
+        if (mainEl && mainEl.textContent !== timeStr) mainEl.textContent = timeStr;
+        if (msEl) msEl.textContent = msStr;
+        if (dateEl && dateEl.textContent !== dateStr) dateEl.textContent = dateStr;
 
         const miniCanvas = document.getElementById('horologyMiniCanvas');
         if (miniCanvas) drawHorologyCanvas(miniCanvas, p, false);
