@@ -1305,28 +1305,49 @@
         </div>
       </div>
       <div class="flex flex-wrap items-center justify-end gap-2 shrink-0">
-        <select id="horologyTzSelect" aria-label="选择首都时区" class="horology-tz-select text-xs font-semibold rounded-xl px-3 py-2 bg-slate-100/90 dark:bg-white/10 border border-slate-200/80 dark:border-amber-400/25 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-amber-400 cursor-pointer">
-          <option value="Asia/Shanghai">🇨🇳 北京 · 中国 (默认)</option>
+        <select id="horologyTzSelect" aria-label="选择城市时区" class="horology-tz-select text-xs font-semibold rounded-xl px-3 py-2 bg-slate-100/90 dark:bg-white/10 border border-slate-200/80 dark:border-amber-400/25 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-amber-400 cursor-pointer">
+          <option value="Asia/Shanghai">🇨🇳 上海 · 中国 (默认)</option>
+          <option value="Asia/Hong_Kong">🇭🇰 香港 · 中国</option>
+          <option value="Asia/Taipei">🇹🇼 台北 · 中国</option>
           <option value="Asia/Tokyo">🇯🇵 东京 · 日本</option>
           <option value="Asia/Seoul">🇰🇷 首尔 · 韩国</option>
           <option value="Asia/Singapore">🇸🇬 新加坡 · 新加坡</option>
           <option value="Asia/Bangkok">🇹🇭 曼谷 · 泰国</option>
           <option value="Asia/Kuala_Lumpur">🇲🇾 吉隆坡 · 马来西亚</option>
-          <option value="Asia/Kolkata">🇮🇳 新德里 · 印度</option>
+          <option value="Asia/Jakarta">🇮🇩 雅加达 · 印度尼西亚</option>
+          <option value="Asia/Manila">🇵🇭 马尼拉 · 菲律宾</option>
+          <option value="Asia/Ho_Chi_Minh">🇻🇳 胡志明市 · 越南</option>
+          <option value="Asia/Kolkata">🇮🇳 新德里 / 孟买 · 印度</option>
+          <option value="Asia/Dubai">🇦🇪 迪拜 · 阿联酋</option>
           <option value="Asia/Riyadh">🇸🇦 利雅得 · 沙特阿拉伯</option>
           <option value="Europe/Moscow">🇷🇺 莫斯科 · 俄罗斯</option>
+          <option value="Europe/Istanbul">🇹🇷 伊斯坦布尔 · 土耳其</option>
           <option value="Europe/London">🇬🇧 伦敦 · 英国</option>
           <option value="Europe/Paris">🇫🇷 巴黎 · 法国</option>
-          <option value="Europe/Berlin">🇩🇪 柏林 · 德国</option>
-          <option value="Europe/Zurich">🇨🇭 伯尔尼 · 瑞士</option>
-          <option value="Europe/Rome">🇮🇹 罗马 · 意大利</option>
+          <option value="Europe/Berlin">🇩🇪 柏林 / 法兰克福 · 德国</option>
+          <option value="Europe/Zurich">🇨🇭 苏黎世 / 伯尔尼 · 瑞士</option>
+          <option value="Europe/Amsterdam">🇳🇱 阿姆斯特丹 · 荷兰</option>
+          <option value="Europe/Brussels">🇧🇪 布鲁塞尔 · 比利时</option>
+          <option value="Europe/Rome">🇮🇹 罗马 / 米兰 · 意大利</option>
           <option value="Europe/Madrid">🇪🇸 马德里 · 西班牙</option>
+          <option value="Europe/Lisbon">🇵🇹 里斯本 · 葡萄牙</option>
+          <option value="Europe/Vienna">🇦🇹 维也纳 · 奥地利</option>
+          <option value="Europe/Stockholm">🇸🇪 斯德哥尔摩 · 瑞典</option>
+          <option value="Europe/Athens">🇬🇷 雅典 · 希腊</option>
           <option value="Africa/Cairo">🇪🇬 开罗 · 埃及</option>
-          <option value="America/New_York">🇺🇸 华盛顿 · 美国</option>
-          <option value="America/Toronto">🇨🇦 渥太华 · 加拿大</option>
-          <option value="America/Sao_Paulo">🇧🇷 巴西利亚 · 巴西</option>
-          <option value="Australia/Sydney">🇦🇺 堪培拉 · 澳大利亚</option>
-          <option value="Pacific/Auckland">🇳🇿 惠灵顿 · 新西兰</option>
+          <option value="Africa/Johannesburg">🇿🇦 约翰内斯堡 · 南非</option>
+          <option value="America/New_York">🇺🇸 纽约 / 华盛顿 · 美东</option>
+          <option value="America/Chicago">🇺🇸 芝加哥 · 美国中部</option>
+          <option value="America/Denver">🇺🇸 丹佛 · 美国山地</option>
+          <option value="America/Los_Angeles">🇺🇸 洛杉矶 / 旧金山 · 美西</option>
+          <option value="America/Toronto">🇨🇦 多伦多 / 渥太华 · 加拿大</option>
+          <option value="America/Vancouver">🇨🇦 温哥华 · 加拿大</option>
+          <option value="America/Mexico_City">🇲🇽 墨西哥城 · 墨西哥</option>
+          <option value="America/Sao_Paulo">🇧🇷 圣保罗 / 巴西利亚 · 巴西</option>
+          <option value="America/Argentina/Buenos_Aires">🇦🇷 布宜诺斯艾利斯 · 阿根廷</option>
+          <option value="Australia/Sydney">🇦🇺 悉尼 / 堪培拉 · 澳大利亚</option>
+          <option value="Australia/Melbourne">🇦🇺 墨尔本 · 澳大利亚</option>
+          <option value="Pacific/Auckland">🇳🇿 奥克兰 / 惠灵顿 · 新西兰</option>
           <option value="UTC">🌐 UTC 协调世界时</option>
         </select>
         <button type="button" id="openFormulaGlossaryBtn" class="px-3 py-2 rounded-xl text-[11px] font-bold bg-blue-600/10 dark:bg-amber-400/15 hover:bg-blue-600/20 dark:hover:bg-amber-400/25 border border-blue-500/30 dark:border-amber-400/35 text-blue-700 dark:text-amber-200 transition-colors">📐 公式 & 术语速查</button>
@@ -10967,27 +10988,48 @@
     // HAUTE HORLOGERIE SKELETON TOURBILLON MILLISECOND CHRONOMETER (ALL THEMES)
     // =========================================================================
     const HOROLOGY_TZ_LABELS = {
-      'Asia/Shanghai': '🇨🇳 北京 · 中国首都 (UTC+08:00)',
-      'Asia/Tokyo': '🇯🇵 东京 · 日本首都',
-      'Asia/Seoul': '🇰🇷 首尔 · 韩国首都',
-      'Asia/Singapore': '🇸🇬 新加坡 · 首都',
-      'Asia/Bangkok': '🇹🇭 曼谷 · 泰国首都',
-      'Asia/Kuala_Lumpur': '🇲🇾 吉隆坡 · 马来西亚首都',
-      'Asia/Kolkata': '🇮🇳 新德里 · 印度首都',
-      'Asia/Riyadh': '🇸🇦 利雅得 · 沙特首都',
-      'Europe/Moscow': '🇷🇺 莫斯科 · 俄罗斯首都',
-      'Europe/London': '🇬🇧 伦敦 · 英国首都',
-      'Europe/Paris': '🇫🇷 巴黎 · 法国首都',
-      'Europe/Berlin': '🇩🇪 柏林 · 德国首都',
-      'Europe/Zurich': '🇨🇭 伯尔尼 · 瑞士首都',
-      'Europe/Rome': '🇮🇹 罗马 · 意大利首都',
-      'Europe/Madrid': '🇪🇸 马德里 · 西班牙首都',
-      'Africa/Cairo': '🇪🇬 开罗 · 埃及首都',
-      'America/New_York': '🇺🇸 华盛顿 · 美国首都',
-      'America/Toronto': '🇨🇦 渥太华 · 加拿大首都',
-      'America/Sao_Paulo': '🇧🇷 巴西利亚 · 巴西首都',
-      'Australia/Sydney': '🇦🇺 堪培拉 · 澳大利亚首都',
-      'Pacific/Auckland': '🇳🇿 惠灵顿 · 新西兰首都',
+      'Asia/Shanghai': '🇨🇳 上海 / 北京 · UTC+08:00',
+      'Asia/Hong_Kong': '🇭🇰 香港 · 中国',
+      'Asia/Taipei': '🇹🇼 台北 · 中国',
+      'Asia/Tokyo': '🇯🇵 东京 · 日本',
+      'Asia/Seoul': '🇰🇷 首尔 · 韩国',
+      'Asia/Singapore': '🇸🇬 新加坡',
+      'Asia/Bangkok': '🇹🇭 曼谷 · 泰国',
+      'Asia/Kuala_Lumpur': '🇲🇾 吉隆坡 · 马来西亚',
+      'Asia/Jakarta': '🇮🇩 雅加达 · 印度尼西亚',
+      'Asia/Manila': '🇵🇭 马尼拉 · 菲律宾',
+      'Asia/Ho_Chi_Minh': '🇻🇳 胡志明市 · 越南',
+      'Asia/Kolkata': '🇮🇳 新德里 / 孟买 · 印度',
+      'Asia/Dubai': '🇦🇪 迪拜 · 阿联酋',
+      'Asia/Riyadh': '🇸🇦 利雅得 · 沙特',
+      'Europe/Moscow': '🇷🇺 莫斯科 · 俄罗斯',
+      'Europe/Istanbul': '🇹🇷 伊斯坦布尔 · 土耳其',
+      'Europe/London': '🇬🇧 伦敦 · 英国',
+      'Europe/Paris': '🇫🇷 巴黎 · 法国',
+      'Europe/Berlin': '🇩🇪 柏林 / 法兰克福 · 德国',
+      'Europe/Zurich': '🇨🇭 苏黎世 / 伯尔尼 · 瑞士',
+      'Europe/Amsterdam': '🇳🇱 阿姆斯特丹 · 荷兰',
+      'Europe/Brussels': '🇧🇪 布鲁塞尔 · 比利时',
+      'Europe/Rome': '🇮🇹 罗马 / 米兰 · 意大利',
+      'Europe/Madrid': '🇪🇸 马德里 · 西班牙',
+      'Europe/Lisbon': '🇵🇹 里斯本 · 葡萄牙',
+      'Europe/Vienna': '🇦🇹 维也纳 · 奥地利',
+      'Europe/Stockholm': '🇸🇪 斯德哥尔摩 · 瑞典',
+      'Europe/Athens': '🇬🇷 雅典 · 希腊',
+      'Africa/Cairo': '🇪🇬 开罗 · 埃及',
+      'Africa/Johannesburg': '🇿🇦 约翰内斯堡 · 南非',
+      'America/New_York': '🇺🇸 纽约 / 华盛顿 · 美东',
+      'America/Chicago': '🇺🇸 芝加哥 · 美国中部',
+      'America/Denver': '🇺🇸 丹佛 · 美国山地',
+      'America/Los_Angeles': '🇺🇸 洛杉矶 / 旧金山 · 美西',
+      'America/Toronto': '🇨🇦 多伦多 / 渥太华 · 加拿大',
+      'America/Vancouver': '🇨🇦 温哥华 · 加拿大',
+      'America/Mexico_City': '🇲🇽 墨西哥城 · 墨西哥',
+      'America/Sao_Paulo': '🇧🇷 圣保罗 / 巴西利亚 · 巴西',
+      'America/Argentina/Buenos_Aires': '🇦🇷 布宜诺斯艾利斯 · 阿根廷',
+      'Australia/Sydney': '🇦🇺 悉尼 / 堪培拉 · 澳大利亚',
+      'Australia/Melbourne': '🇦🇺 墨尔本 · 澳大利亚',
+      'Pacific/Auckland': '🇳🇿 奥克兰 / 惠灵顿 · 新西兰',
       'UTC': 'UTC · 协调世界时'
     };
 
