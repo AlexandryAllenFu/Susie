@@ -1500,6 +1500,30 @@
   </nav>
   <main id="appMain" class="relative z-10 max-w-7xl w-full mx-auto px-3.5 sm:px-6 pt-5 pb-28 lg:pb-16 overflow-x-hidden"></main>
 
+  <footer class="relative z-10 max-w-7xl w-full mx-auto px-4 pb-24 lg:pb-8 pt-2 text-center">
+    <button type="button" id="susieChangelogBtn" onclick="openSusieChangelog(false)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold text-slate-400 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-200 bg-white/50 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70 transition">
+      ✨ 更新日志 (v12.09)
+    </button>
+  </footer>
+
+  <!-- Susie Changelog Modal (2-show startup + footer trigger) -->
+  <dialog id="susieChangelogModal" aria-labelledby="susieChangelogTitle" class="rounded-2xl bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 shadow-2xl border border-slate-200/80 dark:border-slate-700/80 backdrop:bg-slate-950/65 p-0" style="width:min(calc(100% - 1.25rem),38rem);max-height:calc(100dvh - 1.5rem);margin:auto">
+    <div class="flex max-h-[calc(100dvh_-_1.5rem)] min-h-0 flex-col">
+      <header class="flex items-start justify-between gap-3 border-b border-slate-200/80 dark:border-slate-800 px-4 py-3.5 sm:px-5">
+        <div class="space-y-1">
+          <span id="susieChangelogBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-200">✨ 近期更新 · Dec 7–9</span>
+          <h2 id="susieChangelogTitle" class="text-base sm:text-lg font-extrabold tracking-tight">Learning Mall · 近期更新日志</h2>
+        </div>
+        <button type="button" onclick="closeSusieChangelog()" aria-label="关闭更新日志" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-lg leading-none">×</button>
+      </header>
+      <div id="susieChangelogBody" class="flex-1 min-h-0 overflow-y-auto px-4 py-3.5 sm:px-5 space-y-3 text-xs sm:text-[13px] leading-relaxed"></div>
+      <footer class="border-t border-slate-200/80 dark:border-slate-800 px-4 py-3 sm:px-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-slate-50/70 dark:bg-slate-950/50">
+        <span id="susieChangelogHint" class="text-[11px] text-slate-500 dark:text-slate-400">本提示共自动展示 2 次，之后可随时在页脚「更新日志」查看</span>
+        <button type="button" onclick="closeSusieChangelog()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition shrink-0">知道了，开始复习</button>
+      </footer>
+    </div>
+  </dialog>
+
   <!-- Preview Modal -->
   <dialog id="sourceReader" aria-labelledby="sourceReaderTitle" class="rounded-2xl bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 shadow-2xl backdrop:bg-slate-950/70" style="width:min(calc(100% - 1rem),64rem);max-height:calc(100dvh - 1rem);margin:auto">
     <div class="flex max-h-[calc(100dvh_-_1rem)] min-h-0 flex-col">
@@ -12409,5 +12433,117 @@
 %%Copyright: SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 %%Copyright: -----------------------------------------------------------
 </script>
+
+  <script>
+    const SUSIE_CHANGELOG = {
+      version: '2026.12.09',
+      maxAutoShows: 2,
+      releases: [
+        {
+          date: '12/09',
+          badge: '重磅升级',
+          title: '✍️ 97 道经典例题 · 三块满分详解 + 英文手写范本',
+          desc: '每道教材例题升级为「① 中文思路拆解与扣分红线 → ② 整块中文零跳步满分 → ③ 整块西浦考场英文手写体范本（Kalam 钢笔手写纸风格）」，末尾固定配有双边框 Final Answer 框；支持切换「竖排连续 / 桌面端中英并排对照 / 仅看英文」与 [M1]/[A1] 采分点开关。'
+        },
+        {
+          date: '12/08',
+          badge: '公式修复',
+          title: '📐 全站数学公式渲染深度修复',
+          desc: '彻底修复不等号（< / >）在部分公式中被吞标签导致的截断问题，MTH026 与 MTH028 全部章节实现 KaTeX 零报错渲染。'
+        },
+        {
+          date: '12/07',
+          badge: '性能优化',
+          title: '⚡ 60fps 丝滑交互与首屏极速加载',
+          desc: '优化页面过渡动画与字体非阻塞加载，手机端与桌面端切换章节、展开/折叠解答更跟手流畅。'
+        },
+        {
+          date: '12/07',
+          badge: '视觉打磨',
+          title: '🌍 城市氛围与夜读细节打磨',
+          desc: '同步升级世界城市时钟与卡片视觉层次，浅色与深色模式下阅读公式和手写纸笔记更清晰护眼。'
+        }
+      ]
+    };
+
+    function getSusieChangelogKey() {
+      return 'susie_update_notice_count_' + SUSIE_CHANGELOG.version;
+    }
+
+    let _susieAutoOpened = false;
+
+    function renderSusieChangelogBody() {
+      const box = document.getElementById('susieChangelogBody');
+      if (!box) return;
+      box.innerHTML = SUSIE_CHANGELOG.releases.map(r => `
+        <div class="p-3 sm:p-3.5 rounded-xl border border-slate-200/85 dark:border-slate-700/80 bg-slate-50/75 dark:bg-slate-800/45 space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">${r.date}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-200">${r.badge}</span>
+          </div>
+          <div class="font-extrabold text-slate-900 dark:text-white text-[13px] pt-0.5">${r.title}</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">${r.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function openSusieChangelog(isAuto) {
+      const dlg = document.getElementById('susieChangelogModal');
+      if (!dlg) return;
+      _susieAutoOpened = !!isAuto;
+      renderSusieChangelogBody();
+      if (!dlg.open) {
+        if (typeof dlg.showModal === 'function') dlg.showModal();
+        else dlg.setAttribute('open', 'open');
+      }
+    }
+
+    function closeSusieChangelog() {
+      const dlg = document.getElementById('susieChangelogModal');
+      if (!dlg) return;
+      if (_susieAutoOpened) {
+        try {
+          const k = getSusieChangelogKey();
+          const cur = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+          localStorage.setItem(k, String(cur + 1));
+        } catch (_) {}
+        _susieAutoOpened = false;
+      }
+      if (dlg.open) {
+        if (typeof dlg.close === 'function') dlg.close();
+        else dlg.removeAttribute('open');
+      }
+    }
+
+    (function initSusieChangelog() {
+      const dlg = document.getElementById('susieChangelogModal');
+      if (dlg) {
+        dlg.addEventListener('click', (e) => {
+          if (e.target === dlg) closeSusieChangelog();
+        });
+        dlg.addEventListener('cancel', () => {
+          if (_susieAutoOpened) {
+            try {
+              const k = getSusieChangelogKey();
+              const cur = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+              localStorage.setItem(k, String(cur + 1));
+            } catch (_) {}
+            _susieAutoOpened = false;
+          }
+        });
+      }
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+          try {
+            const k = getSusieChangelogKey();
+            const cur = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+            if (cur < SUSIE_CHANGELOG.maxAutoShows) {
+              openSusieChangelog(true);
+            }
+          } catch (_) {}
+        }, 450);
+      });
+    })();
+  </script>
 </body>
 </html>
