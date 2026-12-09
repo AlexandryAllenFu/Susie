@@ -6,7 +6,8 @@
   <title>LEARNING MALL to Susie</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Kalam:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Kalam:wght@400;700&display=swap" rel="stylesheet" /></noscript>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
@@ -1192,6 +1193,32 @@
       border-color: #60a5fa;
       outline-color: rgba(96, 165, 250, 0.38);
       background: rgba(30, 58, 138, 0.28);
+    }
+
+  
+    /* Lossless Speed & Zero-Rebuild Layout Switching */
+    .hw-three-block-root[data-layout="en"] .hw-zh-only {
+      display: none !important;
+    }
+    .hw-grid-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .hw-three-block-root[data-layout="side"] .hw-grid-body {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.875rem;
+      }
+    }
+    .hw-perf-card {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 340px;
+      contain: layout style;
+    }
+    header, nav, .backdrop-blur-md, .backdrop-blur-xl, .backdrop-blur-2xl {
+      transform: translateZ(0);
     }
 
   </style>
@@ -6887,16 +6914,37 @@
       document.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-ex-layout]');
         if (!btn) return;
-        state.exLayout = btn.dataset.exLayout || 'vertical';
+        const nextLayout = btn.dataset.exLayout || 'vertical';
+        state.exLayout = nextLayout;
         persistState();
-        renderApp();
+        document.querySelectorAll('.hw-three-block-root').forEach(root => {
+          root.setAttribute('data-layout', nextLayout);
+          root.querySelectorAll('[data-ex-layout]').forEach(b => {
+            const active = b.dataset.exLayout === nextLayout;
+            const isEn = b.dataset.exLayout === 'en';
+            b.className = b.className.replace(/\b(?:bg-slate-900|bg-blue-700|bg-slate-100|text-white|text-slate-600|dark:bg-white|dark:bg-blue-500|dark:bg-slate-800|dark:text-slate-900|dark:text-slate-300)\b/g, '').replace(/\s+/g, ' ').trim();
+            if (active) {
+              b.className += isEn
+                ? ' bg-blue-700 text-white dark:bg-blue-500'
+                : ' bg-slate-900 text-white dark:bg-white dark:text-slate-900';
+            } else {
+              b.className += ' bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+            }
+          });
+        });
       });
       document.addEventListener('change', (e) => {
         const cb = e.target.closest('[data-ex-marks]');
         if (!cb) return;
-        state.exMarks = cb.checked;
+        const checked = cb.checked;
+        state.exMarks = checked;
         persistState();
-        renderApp();
+        document.querySelectorAll('.hw-three-block-root').forEach(root => {
+          root.classList.toggle('hide-hw-marks', !checked);
+        });
+        document.querySelectorAll('[data-ex-marks]').forEach(other => {
+          other.checked = checked;
+        });
       });
     }
 
@@ -6929,14 +6977,14 @@
           </label>
         </div>
       `;
-      const block1 = (layout !== 'en' && zhOv) ? `
-        <div class="p-3.5 rounded-xl bg-amber-50/85 dark:bg-amber-950/30 border border-amber-200/85 dark:border-amber-800/60 text-xs sm:text-[13px] leading-relaxed text-amber-950 dark:text-amber-100 space-y-1">
+      const block1 = zhOv ? `
+        <div class="hw-zh-only p-3.5 rounded-xl bg-amber-50/85 dark:bg-amber-950/30 border border-amber-200/85 dark:border-amber-800/60 text-xs sm:text-[13px] leading-relaxed text-amber-950 dark:text-amber-100 space-y-1">
           <div class="text-[11px] font-extrabold text-amber-800 dark:text-amber-300 tracking-wide">① 中文思路拆解与西浦扣分红线</div>
           <div><p>${formatLectureText(zhOv)}</p></div>
         </div>
       ` : '';
-      const block2 = (layout !== 'en' && zhFl) ? `
-        <div class="p-3.5 sm:p-4 rounded-xl bg-slate-50/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-700/80 text-xs sm:text-[13.5px] leading-relaxed text-slate-800 dark:text-slate-100 overflow-x-auto">
+      const block2 = zhFl ? `
+        <div class="hw-zh-only p-3.5 sm:p-4 rounded-xl bg-slate-50/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-700/80 text-xs sm:text-[13.5px] leading-relaxed text-slate-800 dark:text-slate-100 overflow-x-auto">
           <div class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300 mb-2 tracking-wide">② 中文满分完整解答（零跳步）</div>
           <div><p>${formatLectureText(zhFl)}</p></div>
         </div>
@@ -6958,10 +7006,8 @@
           ` : ''}
         </div>
       ` : '';
-      const bodyGrid = layout === 'side'
-        ? `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-start">${block2}${block3}</div>`
-        : `<div class="space-y-3">${block2}${block3}</div>`;
-      return `<div class="${markCls} space-y-3">${toolbar}${block1}${bodyGrid}</div>`;
+      const bodyGrid = `<div class="hw-grid-body">${block2}${block3}</div>`;
+      return `<div class="hw-three-block-root ${markCls} space-y-3" data-layout="${layout}">${toolbar}${block1}${bodyGrid}</div>`;
     }
 
     function formatLectureText(str) {
@@ -7463,7 +7509,7 @@
                 </div>
                 <div class="space-y-4">
                   ${sec.examples.map((ex, i) => `
-                    <div class="p-4 sm:p-5 rounded-2xl border border-emerald-200/85 dark:border-emerald-900/60 bg-emerald-50/35 dark:bg-emerald-950/20 space-y-3 overflow-x-auto">
+                    <div class="hw-perf-card p-4 sm:p-5 rounded-2xl border border-emerald-200/85 dark:border-emerald-900/60 bg-emerald-50/35 dark:bg-emerald-950/20 space-y-3 overflow-x-auto">
                       <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 dark:bg-emerald-900/70 text-emerald-900 dark:text-emerald-200">📘 ${ex.source || ('例题 ' + (i + 1))}</span>
                         <button type="button" data-ex-sol="${i}" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 m-ripple">${exOpen ? '收起解答' : '展开黑板解答'}</button>
